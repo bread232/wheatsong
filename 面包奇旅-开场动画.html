@@ -217,13 +217,29 @@ openingAudio.preload = 'auto';
   function videoReady(){
     return v.readyState===LOADED&&Number.isFinite(v.duration)&&v.duration>0&&!v.error;
   }
+  // 视频不可用（加载失败、播放被拒、播放中途卡住）时：不等待，直接进入后面的字幕序列
+  function leaveVideo(){
+    if(finished)return;
+    finished=true;
+    mediaPlaying=false;
+    try{v.pause();}catch(e){}
+    try{openingAudio.pause();}catch(e){}
+    v.style.display='none';
+    maybeBegin();
+  }
+  let sequenceStarted=false;
+  function maybeBegin(){
+    if(sequenceStarted||!finished||!sceneReady)return;
+    sequenceStarted=true;
+    beginSequence();
+  }
   function startPlay(){
-    if(mediaPlaying)return;
+    if(finished||mediaPlaying)return;
     mediaPlaying=true;
     v.style.display='block';
     v.currentTime=0;
     const videoPlay=v.play();
-    if(videoPlay&&videoPlay.catch)videoPlay.catch(()=>{mediaPlaying=false;});
+    if(videoPlay&&videoPlay.catch)videoPlay.catch(leaveVideo);
     if(audioFailed)return;
     openingAudio.currentTime=0;
     // 无用户手势被拒绝、解码失败等都会让 play() 返回被拒绝的 Promise：关掉音频，视频照常继续
@@ -232,35 +248,47 @@ openingAudio.preload = 'auto';
   function finishMedia(){
     if(finished||!videoEnded)return;
     if(!audioFailed&&!audioEnded)return; // 音频正常在播时等它播完；音频已失效则只看视频是否结束
-    finished=true;
-    mediaPlaying=false;
-    v.pause();openingAudio.pause();
-    v.style.display='none';
-    waitFor(()=>sceneReady,beginSequence);
+    leaveVideo();
   }
   v.addEventListener('ended',()=>{videoEnded=true;finishMedia();});
+  v.addEventListener('error',leaveVideo); // 视频加载失败：不等待，继续后续流程
   openingAudio.addEventListener('ended',()=>{audioEnded=true;finishMedia();});
   openingAudio.addEventListener('error',disableAudio);
   if(openingAudio.error)disableAudio();
+  // 兜底：视频 30 秒内迟迟没准备好，视为不可用，跳过视频继续
+  setTimeout(()=>{if(!mediaPlaying)leaveVideo();},30000);
+  // 兜底：播放中途画面长时间不推进（卡住超过 8 秒）也视为失败，继续播放后续动画
+  let lastVideoTime=-1,lastVideoProgressAt=performance.now();
+  setInterval(()=>{
+    if(finished||!mediaPlaying||v.ended||v.paused)return;
+    if(v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;lastVideoProgressAt=performance.now();return;}
+    if(performance.now()-lastVideoProgressAt>8000)leaveVideo();
+  },1000);
+  // 标识图与字体只用于让后续画面显示更快：任何一项失败或超时都不再等待，按原进程继续
   const decodedImages=new Map();
+  let imageSettledCount=0,fontsWaitStarted=false;
+  function startFontsWait(){
+    if(fontsWaitStarted||sceneReady)return;
+    fontsWaitStarted=true;
+    clearTimeout(sceneAssetsTimer);
+    for(const element of [n,o]){
+      const prepared=decodedImages.get(element.src)||decodedImages.get(element.getAttribute('src'));
+      if(prepared&&element.complete&&element.naturalWidth>0)element.src=prepared.src;
+    }
+    const fontsReady=Promise.all(openingFonts.map(family=>document.fonts.load('600 16px "'+family+'"').catch(()=>[]))).catch(()=>[]);
+    const fontWait=new Promise(resolve=>setTimeout(resolve,5000));
+    let released=false;
+    const release=()=>{if(released)return;released=true;sceneReady=true;maybeBegin();};
+    Promise.race([fontsReady,fontWait]).then(release,release);
+  }
+  function imageSettled(){
+    imageSettledCount++;
+    if(imageSettledCount>=openingImages.length)startFontsWait();
+  }
+  const sceneAssetsTimer=setTimeout(startFontsWait,8000);
   for(const url of openingImages){
     const image=new Image();
-    image.decode().then(()=>{
-      if(!image.naturalWidth)return;
-      decodedImages.set(url,image);
-      const allImagesLoaded=openingImages.every(url=>decodedImages.has(url));
-      if(!allImagesLoaded)return;
-      for(const element of [n,o]){
-        const prepared=decodedImages.get(element.src)||decodedImages.get(element.getAttribute('src'));
-        if(prepared&&element.complete&&element.naturalWidth>0)element.src=prepared.src;
-      }
-      Promise.all(openingFonts.map(family=>document.fonts.load('600 16px "'+family+'"'))).then(faces=>{
-        if(faces.some((loaded,index)=>!loaded.length||!document.fonts.check('600 16px "'+openingFonts[index]+'"')))return;
-        if(document.fonts.status!=='loaded')return;
-        sceneReady=[n,o].every(img=>img.complete&&img.naturalWidth>0);
-        finishMedia();
-      }).catch(()=>{});
-    }).catch(()=>{});
+    image.decode().then(()=>{if(image.naturalWidth)decodedImages.set(url,image);}).catch(()=>{}).then(imageSettled,imageSettled);
     image.src=url;
   }
   waitFor(videoReady,startPlay);
@@ -270,13 +298,17 @@ openingAudio.preload = 'auto';
 const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/";
   function A(path) { return ASSET_BASE + String(path).replace(/^\/+/, ""); }
 
+  // 合并版：3D 引擎加载失败时重试几次；仍然失败才放弃（不阻塞页面其他部分）
   let xv;
-  try {
-    xv = await import("https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/file/breadimpact/xviewer.js");
-  } catch (e) {
-    showError('Failed to load xviewer.js.\n' + e);
-    throw e;
+  for (let attempt = 1; attempt <= 3 && !xv; attempt++) {
+    try {
+      xv = await import("https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/file/breadimpact/xviewer.js");
+    } catch (e) {
+      showError('Failed to load xviewer.js.\n' + e);
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 1500));
+    }
   }
+  if (!xv) throw new Error('xviewer.js unavailable');
 
   const {
     LinearEncoding, NoToneMapping, ToneMappingMode, ToneMappingPlugin,
@@ -1072,12 +1104,25 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
       this._progress = 0;
     }
     get progress() { return this._progress; }
-    task(handle, { name = "", weight = 1 } = {}) {
+    task(handle, { name = "", weight = 1, timeout = 30000 } = {}) {
       this._regist(weight);
-      return this._resolve
-        .then(() => typeof handle === "function" ? handle() : handle)
-        .then(() => this._finish(weight, name))
-        .catch(err => { this._finish(weight, name); console.error(err); });
+      // 合并版：单个资源加载失败或超时都不阻断进度，按已完成计入，继续后面的流程
+      let done = false;
+      const finish = (err) => {
+        if (done) return;
+        done = true;
+        if (err) console.error(err);
+        this._finish(weight, name);
+      };
+      let timer = null;
+      const guard = new Promise((resolve) => {
+        timer = setTimeout(() => { console.warn('load timeout:', name); resolve(); }, timeout);
+      });
+      const work = this._resolve.then(() => typeof handle === "function" ? handle() : handle);
+      return Promise.race([work, guard]).then(
+        () => { clearTimeout(timer); finish(); },
+        (err) => { clearTimeout(timer); finish(err); }
+      );
     }
     reset() {
       this._taskCount = 0;
@@ -1515,7 +1560,9 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
       }
       const customSort = (a, b) => a.position.z - b.position.z;
       this.PolarLightTransforms.sort(customSort);
-      const v = await this.viewer.load({ url: A("Genshin/Login/SM_Light.glb") });
+      let v = null;
+      try { v = await this.viewer.load({ url: A("Genshin/Login/SM_Light.glb") }); } catch (e) { console.error('SM_Light.glb 加载失败（跳过极光/星空）:', e); }
+      if (!v) return;
       v.traverse((mesh) => {
         if (mesh instanceof Mesh) {
           const instancedMesh = new InstancedMesh(mesh.geometry, M_PolarLight, this.PolarLightTransforms.length);
@@ -1713,7 +1760,7 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
             }
           });
           this.viewer.scene.remove(v);
-        });
+        }).catch((e) => { console.error('柱子模型加载失败（跳过该项）:', e); });
       }
     }
     update(dt) {
@@ -1757,7 +1804,9 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
       this.originalPos = new Vector3();
     }
     async onLoad(props) {
-      const v = await this.viewer.load({ url: A("Genshin/Login/SM_BigCloud.glb") });
+      let v = null;
+      try { v = await this.viewer.load({ url: A("Genshin/Login/SM_BigCloud.glb") }); } catch (e) { console.error('SM_BigCloud.glb 加载失败（跳过大云层）:', e); }
+      if (!v) return;
       this.vCloud = v;
       for (const i of v.children) {
         i.position.multiplyScalar(0.1);
@@ -1798,6 +1847,7 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
     }
     onLoad() {
       const v = this.viewer.user.resources.SM_Road;
+      if (!v) { console.warn('SM_Road 未加载成功，跳过路面（流程继续）'); return; }
       this.viewer.scene.add(v);
       v.traverse((mesh) => {
         mesh.receiveShadow = true;
@@ -1864,7 +1914,18 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
     cloneObject3D(object) { return object.clone(); }
     _startGame() { this.hasStartGame = true; }
     async _showDoor(zOffset) {
-      const v = await this.viewer.load({ url: A("Genshin/Login/DOOR.glb") });
+      let v = null;
+      try {
+        v = await this.viewer.load({ url: A("Genshin/Login/DOOR.glb") });
+      } catch (e) {
+        console.error('DOOR.glb 加载失败，跳过门模型直接进入可点击状态:', e);
+      }
+      if (!v) {
+        // 合并版：门模型不可用时仍按原流程给出“点击进入”提示并允许点击继续
+        this.doorHasCreate = true;
+        gameManager.emit("doorCreate");
+        return;
+      }
       gameManager.emit("doorCreateBegin");
       v.traverse((mesh) => {
         if (mesh instanceof Mesh) {
@@ -1886,7 +1947,13 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
     }
     async _creatBackground() {
       if (!this.hasLoadBackground) {
-        const v = await this.viewer.load({ url: A("Genshin/Login/WHITE_PLANE.glb") });
+        let v = null;
+        try {
+          v = await this.viewer.load({ url: A("Genshin/Login/WHITE_PLANE.glb") });
+        } catch (e) {
+          console.error('WHITE_PLANE.glb 加载失败（跳过白屏背景，流程继续）:', e);
+        }
+        if (!v) return;
         v.scale.set(0.1, 0.1, 0.1);
         v.traverse((mesh) => {
           if (mesh instanceof Mesh) {
@@ -2105,24 +2172,28 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
       this.name = "StateGame";
     }
     onEnter(...args) {
-      this._initScene();
-      this._initAudios();
+      // 合并版：场景/音频初始化中任何一步失败都不阻断，保证“开始”按钮始终有效
+      try { this._initScene(); } catch (e) { console.error('场景初始化失败（继续）:', e); }
+      try { this._initAudios(); } catch (e) { console.error('音频初始化失败（继续）:', e); }
+      gameManager.on("start", this._startGame, this, true);
     }
     _initScene() {
       const viewer = this.target.viewer;
       const preset = PERIOD_PRESETS[currentPeriod];
+      // 合并版：任何资源/组件初始化失败都只记录错误，不中断其余部分的初始化
+      const addNode = (cls, ...args) => { try { return viewer.addNode(cls, ...args); } catch (e) { console.error('addNode failed:', e); return null; } };
       viewer.scene.fog = new Fog(rawColor(preset.fog.color), preset.fog.near, preset.fog.far);
       __live.fog = viewer.scene.fog;
-      viewer.addNode(AmbientLightComponent);
-      viewer.addNode(DirectionalLightComponent);
-      viewer.addNode(PolarLight);
-      viewer.addNode(Cloud);
-      viewer.addNode(HashFog);
-      viewer.addNode(Column);
-      viewer.addNode(BigCloud);
-      viewer.addNode(Moon);
-      this._forwardCamera = viewer.addNode(ForwardCamera);
-      this._road = viewer.addNode(Road);
+      addNode(AmbientLightComponent);
+      addNode(DirectionalLightComponent);
+      addNode(PolarLight);
+      addNode(Cloud);
+      addNode(HashFog);
+      addNode(Column);
+      addNode(BigCloud);
+      addNode(Moon);
+      this._forwardCamera = addNode(ForwardCamera);
+      this._road = addNode(Road);
       viewer.addPlugin(gradientBackgroundPlugin);
       viewer.addPlugin(FXAAPlugin);
       this._bloom = viewer.addPlugin(BloomPlugin, {
@@ -2135,40 +2206,40 @@ const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/
       this._BloomTransition = viewer.addPlugin(BloomTransitionEffectPlugin);
       viewer.addPlugin(ToneMappingPlugin, { mode: ToneMappingMode.ACES_FILMIC });
       applyPeriod(currentPeriod);
-      gameManager.on("start", this._startGame, this, true);
     }
     _initAudios() {
       const viewer = this.target.viewer;
-      const audioEffect = viewer.addNode(AudioComponent);
+      let audioEffect = null;
+      try { audioEffect = viewer.addNode(AudioComponent); } catch (e) { console.error('AudioComponent 初始化失败（跳过音效）:', e); }
       gameManager.on("openDoor", () => {
-        setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3"), force: true }), 150);
+        if (audioEffect) setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3"), force: true }), 150);
       });
       gameManager.on("doorCreateBegin", () => {
-        setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3"), force: true }), 150);
+        if (audioEffect) setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3"), force: true }), 150);
       });
     }
     _startGame(e) {
-      this._road.emit("start");
+      if (this._road) this._road.emit("start");
       gameManager.on("showDoor", (v) => {
-        this._forwardCamera.emit("showDoor", v);
+        if (this._forwardCamera) this._forwardCamera.emit("showDoor", v);
         gameManager.on("doorCreate", () => this.target.viewer.on(DeviceInput.POINTER_DOWN, this._jump, this, true), this, true);
       }, this, true);
     }
     _jump() {
       gameManager.emit("openDoor");
-      this._forwardCamera.emit("openDoor");
-      this._BloomTransition.playTransition();
+      if (this._forwardCamera) this._forwardCamera.emit("openDoor");
+      if (this._BloomTransition) this._BloomTransition.playTransition();
       TWEEN.TweenManager.Timeline(this)
         .delay(0.1)
-        .call(() => { this._road.openDoor(); })
+        .call(() => { if (this._road) this._road.openDoor(); })
         .delay(2)
         .call(() => { gameManager.restart(); console.log("restart"); })
         .start();
     }
   }
 
-  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3") });
-  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3") });
+  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3") }).catch(() => {});
+  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3") }).catch(() => {});
 
   function stripTS(text) {
     const m = text.match(/=\s*(\[[\s\S]*\])\s*;?\s*$/);
