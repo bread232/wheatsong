@@ -5,18 +5,143 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
 <title>面包奇旅-开场动画</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:white;overflow:hidden;height:100vh;width:100vw;font-family:sans-serif;touch-action:manipulation;scrollbar-width:none;-ms-overflow-style:none}body::-webkit-scrollbar{display:none}@font-face{font-family:HanyiWenhei;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/HYWH-85W-heavy.ttf');font-weight:600}@font-face{font-family:Cinzel Decorative;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/CinzelDecorative.ttf');font-weight:600}#opening-animation{position:fixed;inset:0;background:white;z-index:1000;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity 1s ease;user-select:none;pointer-events:none}#wheat-song{font-family:'Cinzel Decorative',serif;font-size:clamp(60px,15vw,150px);font-weight:bold;color:#000;opacity:0;transition:opacity .5s;margin-bottom:5px}#slogan{font-family:HanyiWenhei,serif;font-size:clamp(16px,2.5vw,24px);color:#000;opacity:0;transition:opacity .5s;letter-spacing:2px}.brand-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);width:min(1100px,92vw);opacity:0;transition:opacity .5s}#game-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}#empty-moon-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}.copyright{position:absolute;left:50%;transform:translateX(-50%);width:min(1300px,92vw);text-align:center;font-size:clamp(12px,1.4vw,18px);color:#aaa;opacity:0;transition:opacity .5s;bottom:clamp(6px,2.2vh,18px);line-height:1.15;font-family:HanyiWenhei,serif}.copyright p{margin:2px 0}.copyright .one-line{white-space:nowrap}.warning{position:absolute;width:80%;max-width:800px;padding:20px;background:#ffebee;border:3px solid #f44336;border-radius:10px;box-shadow:0 0 15px rgba(244,67,54,.5);opacity:0;transition:opacity .5s;color:#f44336;font-family:HanyiWenhei,serif}.warning-title{font-size:clamp(20px,4vw,28px);font-weight:bold;text-align:center;margin-bottom:15px;text-decoration:underline}.warning-content{font-size:clamp(14px,2vw,18px);line-height:1.6}.highlight{font-weight:bold}#scene-container{position:fixed;inset:0;display:none;z-index:1;background:#fff;overflow:hidden}#opening-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:white;z-index:1001;display:none}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:white;overflow:hidden;height:100vh;width:100vw;font-family:sans-serif;touch-action:manipulation;scrollbar-width:none;-ms-overflow-style:none}body::-webkit-scrollbar{display:none}@font-face{font-family:HanyiWenhei;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/HYWH-85W-heavy.ttf');font-weight:600}@font-face{font-family:Cinzel Decorative;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/CinzelDecorative.ttf');font-weight:600}#opening-animation{position:fixed;inset:0;background:white;z-index:1000;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity 1s ease;user-select:none;pointer-events:none}#wheat-song{font-family:'Cinzel Decorative',serif;font-size:clamp(60px,15vw,150px);font-weight:bold;color:#000;opacity:0;transition:opacity .5s;margin-bottom:5px}#slogan{font-family:HanyiWenhei,serif;font-size:clamp(16px,2.5vw,24px);color:#000;opacity:0;transition:opacity .5s;letter-spacing:2px}.brand-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);width:min(1100px,92vw);opacity:0;transition:opacity .5s}#game-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}#empty-moon-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}.copyright{position:absolute;left:50%;transform:translateX(-50%);width:min(1300px,92vw);text-align:center;font-size:clamp(12px,1.4vw,18px);color:#aaa;opacity:0;transition:opacity .5s;bottom:clamp(6px,2.2vh,18px);line-height:1.15;font-family:HanyiWenhei,serif}.copyright p{margin:2px 0}.copyright .one-line{white-space:nowrap}.warning{position:absolute;width:80%;max-width:800px;padding:20px;background:#ffebee;border:3px solid #f44336;border-radius:10px;box-shadow:0 0 15px rgba(244,67,54,.5);opacity:0;transition:opacity .5s;color:#f44336;font-family:HanyiWenhei,serif}.warning-title{font-size:clamp(20px,4vw,28px);font-weight:bold;text-align:center;margin-bottom:15px;text-decoration:underline}.warning-content{font-size:clamp(14px,2vw,18px);line-height:1.6}.highlight{font-weight:bold}#scene-container{position:fixed;inset:0;display:none;z-index:1;background:#fff;overflow:hidden;opacity:0;transition:opacity 1.5s ease}#opening-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:white;z-index:1001;display:none}
 </style>
 <script>
 // 白屏阶段开始预加载独立音轨；视频自身保持静音。
 const openingAudio = new Audio('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/Audio/WheatSong.wav');
 openingAudio.preload = 'auto';
 </script>
+<style>
+/* ===== 3D 场景样式（来自 登录界面-时间段版.html，选择器限定在 #scene-container 内） ===== */
+#scene-container #root { position: fixed; inset: 0; }
+#scene-container .webgl-wrapper {
+  z-index: 0;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden; overflow: clip;
+  -webkit-user-select: none; -moz-user-select: none; user-select: none;
+  contain: strict;
+}
+#scene-container .webgl-canvas { outline: none; display: block; }
+#scene-container .progress-container {
+  height: 100%; width: 100%; position: absolute;
+  background-color: #fff;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+#scene-container .menu-container {
+  height: 100%; width: 100%; position: absolute;
+  display: flex; flex-direction: column-reverse;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+#scene-container .menu-container .menu-login {
+  height: 100%; width: 100%; position: absolute;
+  display: flex; flex-direction: column-reverse;
+}
+#scene-container .menu-container .menu-login .ClickMe {
+  padding: 0; margin: 0;
+  pointer-events: all;
+  height: 7vmin; width: 7vmin;
+  right: 4%; bottom: 6%;
+  position: absolute; float: right;
+  background-image: url("https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/Genshin/ClickMe.png");
+  background-size: 100% 100%;
+  background-color: #00000000;
+  border: none;
+  transition: all 0.2s;
+  outline: none;
+  cursor: url('https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/Genshin/T_Mouse.png'), default;
+}
+#scene-container .menu-container .menu-login .ClickMe:hover { transform: scale(1.1); }
+#scene-container .menu-container .menu-login .ClickMe:active { transform: scale(0.9); transition: all 0.1s; }
+#scene-container .menu-container .menu-login .ClickMe.continue::-moz-focus-inner { border: none; }
+#scene-container .menu-container .menu-doorCreate-content {
+  height: 100%; width: 100%; position: absolute;
+  display: flex; flex-direction: column-reverse;
+  transition: opacity 0.5s ease;
+}
+#scene-container .menu-container .menu-doorCreate-content .menu-doorCreate {
+  left: 2%; bottom: 3vmin;
+  width: 96%;
+  padding: 0.5vmin 0 1.2vmin;
+  position: absolute;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 0.2vmin;
+  background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.482) 50%, rgba(0,0,0,0) 100%);
+  animation: doorCreate-background 0.5s ease-in-out forwards;
+}
+#scene-container .menu-container .menu-doorCreate-content .menu-doorCreate .entry {
+  height: 2.5vmin; width: 11.25vmin;
+  background-image: url("https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/Genshin/Entry.png");
+  background-size: 100% 100%;
+  animation: doorCreate-entry 0.8s ease-in-out forwards;
+}
+/* “点击进入”文本：使用开场动画同一套 HYWH 汉仪文黑字体（@font-face 沿用开场动画里的 HanyiWenhei） */
+#scene-container .menu-container .menu-doorCreate-content .menu-doorCreate .entry-text {
+  font-family: 'HanyiWenhei', serif;
+  font-weight: 600;
+  font-size: 2.1vmin;
+  line-height: 1.15;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 0 1vmin rgba(255,255,255,0.5), 0 0.15vmin 0.5vmin rgba(0,0,0,0.55);
+  animation: doorCreate-entry 0.8s ease-in-out forwards;
+}
+@keyframes doorCreate-background {
+  0% { opacity: 0; transform: scaleY(0.1); }
+  10% { opacity: 1; transform: scaleY(0.1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes doorCreate-entry {
+  0% { opacity: 0; }
+  62.5% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.error-banner {
+  position: fixed; bottom: 12px; left: 12px; right: 12px;
+  padding: 10px 14px; background: #1a1a1aee; color: #ffd0d0;
+  font-family: monospace; font-size: 12px; border-radius: 8px;
+  border: 1px solid #5a2222; z-index: 9999; max-height: 30vh; overflow: auto;
+  white-space: pre-wrap;
+}
+/* 点击任意位置“进入”之后保持白屏的遮罩 */
+#white-screen {
+  position: fixed; inset: 0; background: #fff; z-index: 100000;
+  opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+}
+</style>
 </head>
 <body>
 <video id="opening-video" src="https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/Video/WheatSong.mp4" muted playsinline preload="auto" disableremoteplayback></video>
 <div id="opening-animation"><div id="wheat-song">WHEATSONG</div><div id="slogan">DOUGH LEAVENING · BAKING WHIMS</div><div class="brand-wrap" id="brand-wrap"><img src="https://i.ibb.co/8Ltnn10S/breadimpact-logo.jpg" id="game-logo" alt="面包奇旅"><img src="https://i.ibb.co/678y8dBw/moon.jpg" id="empty-moon-logo" alt="空月之歌"></div><div class="copyright" id="copyright"><p class="one-line">抵制不良游戏，拒绝盗版游戏，注意自我保护，谨防受骗上当，适度游戏益脑，沉迷游戏伤身，合理安排时间，享受健康生活。</p><p>审批文号：国新出审[2025]7891号&nbsp;&nbsp;ISBN 978-7-498-06905-4</p><p>出版单位：面包八萬集团无限公司</p><p>著作权人：江西麦颂影音有限公司</p><p>本公司不履行《网络游戏行业防沉迷自律公约》</p></div><div class="warning" id="warning"><div class="warning-title">⚠️ 警告: 游戏前详阅 ⚠️</div><div class="warning-content">有极少数的人在观看一些视觉影像时可能会突然<span class="highlight">癫痫发作</span>,这些影像包括电子游戏中出现的<span class="highlight">闪光或图形</span>。在进行电子游戏时,这些人可能会出现<span class="highlight">癫痫症状</span>。甚至连不具有癫痫史的人,也可能在进行电子游戏时,出现<span class="highlight">类似癫痫症状</span>。<br><br>如果您或您的家人有<span class="highlight">癫痫史</span>,请在进行游戏之前先与<span class="highlight">医生咨询</span>。如果您在游玩电子游戏时出现以下症状,包括<span class="highlight">眼睛疼痛、视觉异常、偏头痛、痉挛或意识障碍</span>(诸如昏迷)等,请<span class="highlight">立即中止游戏</span>,并且请您于再次进行本游戏之前<span class="highlight">咨询您的医生</span>。<br><br>除上述症状外,当您感到<span class="highlight">头痛、头晕眼花、恶心想吐</span>或类似<span class="highlight">晕车症状</span>时,以及当身体的某些部位感到<span class="highlight">不舒服或疼痛</span>时,请<span class="highlight">立即中止游戏</span>。若在中止游戏后,症状仍没有减退,请<span class="highlight">立即寻求医生的诊疗</span>。</div></div></div>
-<div id="scene-container"></div>
+<div id="scene-container">
+<div id="root">
+    <aside class="webgl-wrapper">
+      <canvas id="webgl-canvas" class="webgl-canvas" width="10px" style="width:10px">No Canvas!</canvas>
+    </aside>
+
+    <div id="preloader" class="progress-container" style="opacity:1"></div>
+
+    <div id="menu" class="menu-container" style="display:none">
+      <div id="menu-login" class="menu-login">
+        <button id="btn-start" class="ClickMe"></button>
+      </div>
+      <div id="menu-doorCreate-content" class="menu-doorCreate-content" style="display:none; opacity:0">
+        <div class="menu-doorCreate">
+          <div class="entry"></div>
+          <div class="entry-text">点击进入</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="white-screen"></div>
 <script>
 (function(){
   const n=document.getElementById('game-logo'),
@@ -139,6 +264,2132 @@ openingAudio.preload = 'auto';
     image.src=url;
   }
   waitFor(videoReady,startPlay);
+})();
+</script>
+<script type="text/plain" id="scene-module-src">
+const ASSET_BASE = "https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/public/";
+  function A(path) { return ASSET_BASE + String(path).replace(/^\/+/, ""); }
+
+  let xv;
+  try {
+    xv = await import("https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/file/breadimpact/xviewer.js");
+  } catch (e) {
+    showError('Failed to load xviewer.js.\n' + e);
+    throw e;
+  }
+
+  const {
+    LinearEncoding, NoToneMapping, ToneMappingMode, ToneMappingPlugin,
+    Viewer, AssetManager, DeviceInput, AudioComponent, Fog,
+    FXAAPlugin, BloomPlugin, TWEEN, $r, $p,
+    Component, Color, Vector3, Object3D, Matrix4, Matrix3, Quaternion, Euler,
+    Mesh, PlaneGeometry, BufferGeometry, InstancedMesh, Points, PointsMaterial,
+    Float32BufferAttribute, DataTexture, FloatType, RGBAFormat,
+    AnimationMixer, LoopOnce, LinearMipmapLinearFilter, RepeatWrapping,
+    ShaderMaterial, MeshPhysicalMaterial, TextureLoader, WebGLRenderer,
+    AmbientLight, DirectionalLight, Plugin, Effect, EffectPlugin, Uniform,
+    EventEmitter, MathUtils, Scheduler, property,
+  } = xv;
+
+  const SHADER_random = `
+  float random(vec2 st) {
+      return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+  }`;
+
+  const SHADER_noise3d = `
+  const float F3 =  0.3333333;
+  const float G3 =  0.1666667;
+  vec3 random3(vec3 c) {
+          float j = 4096.0*sin(dot(c,vec3(17.0, 59.4, 15.0)));
+          vec3 r;
+          r.z = fract(512.0*j);
+          j *= .125;
+          r.x = fract(512.0*j);
+          j *= .125;
+          r.y = fract(512.0*j);
+          return r-0.5;
+  }
+  float noise3d(vec3 p) {
+           vec3 s = floor(p + dot(p, vec3(F3)));
+           vec3 x = p - s + dot(s, vec3(G3));
+           vec3 e = step(vec3(0.0), x - x.yzx);
+           vec3 i1 = e*(1.0 - e.zxy);
+           vec3 i2 = 1.0 - e.zxy*(1.0 - e);
+           vec3 x1 = x - i1 + G3;
+           vec3 x2 = x - i2 + 2.0*G3;
+           vec3 x3 = x - 1.0 + 3.0*G3;
+           vec4 w, d;
+           w.x = dot(x, x);
+           w.y = dot(x1, x1);
+           w.z = dot(x2, x2);
+           w.w = dot(x3, x3);
+           w = max(0.6 - w, 0.0);
+           d.x = dot(random3(s), x);
+           d.y = dot(random3(s + i1), x1);
+           d.z = dot(random3(s + i2), x2);
+           d.w = dot(random3(s + 1.0), x3);
+           w *= w;
+           w *= w;
+           d *= w;
+           return dot(d, vec4(52.0));
+  }
+  `;
+
+  const SHADER_ACES = `
+  vec3 rrt_odt_fit(vec3 v)
+  {
+      vec3 a = v*(         v + 0.0245786) - 0.000090537;
+      vec3 b = v*(0.983729*v + 0.4329510) + 0.238081;
+      return a/b;
+  }
+  vec3 inv_rrt_odt_fit(vec3 v)
+  {
+      vec3 a = -(sqrt(10.)*sqrt((-187248350.*pow(v,vec3(2.)))+232585567.*v+241290.)+21650.*v-1230.);
+      vec3 b = (98370.*v-100000.);
+      return a/b;
+  }
+  mat3 mat3_from_rows(vec3 c0, vec3 c1, vec3 c2)
+  {
+      mat3 m = mat3(c0, c1, c2);
+      m = transpose(m);
+      return m;
+  }
+  vec3 mul(mat3 m, vec3 v)
+  {
+      return m * v;
+  }
+  mat3 mul(mat3 m1, mat3 m2)
+  {
+      return m1 * m2;
+  }
+  vec3 aces_fitted(vec3 color)
+  {
+      mat3 ACES_INPUT_MAT = mat3_from_rows(
+          vec3( 0.59719, 0.35458, 0.04823),
+          vec3( 0.07600, 0.90834, 0.01566),
+          vec3( 0.02840, 0.13383, 0.83777));
+      mat3 ACES_OUTPUT_MAT = mat3_from_rows(
+          vec3( 1.60475,-0.53108,-0.07367),
+          vec3(-0.10208, 1.10813,-0.00605),
+          vec3(-0.00327,-0.07276, 1.07602));
+      color = mul(ACES_INPUT_MAT, color);
+      color = rrt_odt_fit(color);
+      color = mul(ACES_OUTPUT_MAT, color);
+      return color;
+  }
+  vec3 ACES_Inv(vec3 color)
+  {
+      mat3 ACES_INPUT_MAT = mat3_from_rows(
+          vec3( 1.76474, -0.67577, -0.08896),
+          vec3( -0.14702, 1.16025, -0.01322),
+          vec3( -0.03633, -0.16243, 1.19877));
+      mat3 ACES_OUTPUT_MAT = mat3_from_rows(
+          vec3( 0.64304, 0.31119,0.04578),
+          vec3(0.05926, 0.93144, 0.00929),
+          vec3(0.00596,0.06393, 0.93012));
+      color = mul(ACES_OUTPUT_MAT, color);
+      color = inv_rrt_odt_fit(color);
+      color = mul(ACES_INPUT_MAT, color);
+      return color;
+  }
+  vec3 PowVec3(vec3 v, float p)
+  {
+      return vec3(pow(v.x, p), pow(v.y, p), pow(v.z, p));
+  }
+  const float gamma = 2.2;
+  vec3 ToSRGB(vec3 v) { return PowVec3(v, 1.0/gamma); }
+  `;
+
+  const SHADER_rgb_hsv = `
+  vec3 rgb2hsv(vec3 c)
+  {
+      vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+      vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+      vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+      float d = q.x - min(q.w, q.y);
+      float e = 1.0e-10;
+      return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+  }
+  vec3 hsv2rgb(vec3 c)
+  {
+      vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+      vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+      return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+  }
+  `;
+
+  const SHADER_ACES_fog_fragment = `
+  #ifdef USE_FOG
+      #ifdef FOG_EXP2
+          float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+      #else
+          float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+      #endif
+      vec3 linearFragCol = aces_fitted(gl_FragColor.rgb);
+      gl_FragColor.rgb = mix( linearFragCol, fogColor, fogFactor );
+      gl_FragColor.rgb = ACES_Inv(gl_FragColor.rgb);
+  #endif
+  `;
+
+  const SHADER_RE_Direct_ToonPhysical = `
+  ${SHADER_ACES}
+  void RE_Direct_ToonPhysical( const in IncidentLight directLight, const in GeometricContext geometry, const in PhysicalMaterial material, const in float metalnessFactor, inout ReflectedLight reflectedLight ) {
+      float dotNL_noSaturate = dot( geometry.normal, directLight.direction );
+      float dotNL = saturate( dotNL_noSaturate );
+      float dotNL_toon = smoothstep(0.25,0.27,dotNL);
+      vec3 irradiance = dotNL_toon * directLight.color;
+      #ifdef USE_CLEARCOAT
+          float dotNLcc = saturate( dot( geometry.clearcoatNormal, directLight.direction ) );
+          vec3 ccIrradiance = dotNLcc * directLight.color;
+          clearcoatSpecular += ccIrradiance * BRDF_GGX( directLight.direction, geometry.viewDir, geometry.clearcoatNormal, material.clearcoatF0, material.clearcoatF90, material.clearcoatRoughness );
+      #endif
+      #ifdef USE_SHEEN
+          sheenSpecular += irradiance * BRDF_Sheen( directLight.direction, geometry.viewDir, geometry.normal, material.sheenColor, material.sheenRoughness );
+      #endif
+      #ifdef USE_IRIDESCENCE
+          reflectedLight.directSpecular += irradiance * BRDF_GGX_Iridescence( directLight.direction, geometry.viewDir, geometry.normal, material.specularColor, material.specularF90, material.iridescence, material.iridescenceFresnel, material.roughness );
+      #else
+          float new_roughness = (1.0-step(0.01,metalnessFactor))*pow(material.roughness,0.4);
+          new_roughness += step(0.01,metalnessFactor)*pow(material.roughness,1.4);
+          reflectedLight.directSpecular += irradiance * BRDF_GGX( directLight.direction, geometry.viewDir, geometry.normal, material.specularColor, material.specularF90, new_roughness );
+      #endif
+      reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+      float dotNL_reflect_faker = 1.-smoothstep(0.,0.3,dotNL_noSaturate);
+          float fresnelTerm = dot(geometry.viewDir, geometry.normal);
+          fresnelTerm = clamp(1.0 - fresnelTerm, 0., 1.) * dotNL_reflect_faker;
+      reflectedLight.directDiffuse += fresnelCol*pow(fresnelTerm,4.5)*0.8;
+  }
+  `;
+
+  const SHADER_RE_Direct_ToonPhysical_Road = `
+  ${SHADER_ACES}
+  void RE_Direct_ToonPhysical( const in IncidentLight directLight, const in GeometricContext geometry, const in PhysicalMaterial material, const in float metalnessFactor, inout ReflectedLight reflectedLight ) {
+      float dotNL_noSaturate = dot( geometry.normal, directLight.direction );
+      float dotNL = saturate( dotNL_noSaturate );
+      float dotNL_toon = smoothstep(0.25,0.27,dotNL)*pow(dotNL,0.5)*1.4;
+      dotNL_toon += smoothstep(0.75,0.8,dotNL)*pow(dotNL,1.);
+      vec3 irradiance = dotNL_toon * directLight.color;
+      #ifdef USE_CLEARCOAT
+          float dotNLcc = saturate( dot( geometry.clearcoatNormal, directLight.direction ) );
+          vec3 ccIrradiance = dotNLcc * directLight.color;
+          clearcoatSpecular += ccIrradiance * BRDF_GGX( directLight.direction, geometry.viewDir, geometry.clearcoatNormal, material.clearcoatF0, material.clearcoatF90, material.clearcoatRoughness );
+      #endif
+      #ifdef USE_SHEEN
+          sheenSpecular += irradiance * BRDF_Sheen( directLight.direction, geometry.viewDir, geometry.normal, material.sheenColor, material.sheenRoughness );
+      #endif
+      #ifdef USE_IRIDESCENCE
+          reflectedLight.directSpecular += irradiance * BRDF_GGX_Iridescence( directLight.direction, geometry.viewDir, geometry.normal, material.specularColor, material.specularF90, material.iridescence, material.iridescenceFresnel, material.roughness );
+      #else
+          float new_roughness = (1.0-metalnessFactor)*pow(material.roughness,0.4);
+          new_roughness += metalnessFactor*pow(material.roughness,1.2);
+          reflectedLight.directSpecular += irradiance * BRDF_GGX( directLight.direction, geometry.viewDir, geometry.normal, material.specularColor, material.specularF90, new_roughness );
+      #endif
+      reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+      float dotNL_reflect_faker = 1.-smoothstep(0.,0.3,dotNL_noSaturate);
+          float fresnelTerm = dot(geometry.viewDir, geometry.normal);
+          fresnelTerm = clamp(1.0 - fresnelTerm, 0., 1.) * dotNL_reflect_faker;
+      reflectedLight.directDiffuse += fresnelCol*pow(fresnelTerm,5.)*0.8;
+  }
+  `;
+
+  const SHADER_lights_fragment_beginToon = `
+  GeometricContext geometry;
+  geometry.position = - vViewPosition;
+  geometry.normal = normal;
+  geometry.viewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
+  #ifdef USE_CLEARCOAT
+      geometry.clearcoatNormal = clearcoatNormal;
+  #endif
+  #ifdef USE_IRIDESCENCE
+      float dotNVi = saturate( dot( normal, geometry.viewDir ) );
+      if ( material.iridescenceThickness == 0.0 ) {
+          material.iridescence = 0.0;
+      } else {
+          material.iridescence = saturate( material.iridescence );
+      }
+      if ( material.iridescence > 0.0 ) {
+          material.iridescenceFresnel = evalIridescence( 1.0, material.iridescenceIOR, dotNVi, material.iridescenceThickness, material.specularColor );
+          material.iridescenceF0 = Schlick_to_F0( material.iridescenceFresnel, 1.0, dotNVi );
+      }
+  #endif
+  IncidentLight directLight;
+  #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
+      PointLight pointLight;
+      #if defined( USE_SHADOWMAP ) && NUM_POINT_LIGHT_SHADOWS > 0
+      PointLightShadow pointLightShadow;
+      #endif
+      #pragma unroll_loop_start
+      for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+          pointLight = pointLights[ i ];
+          getPointLightInfo( pointLight, geometry, directLight );
+          #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
+          pointLightShadow = pointLightShadows[ i ];
+          directLight.color *= ( directLight.visible && receiveShadow ) ? getPointShadow( pointShadowMap[ i ], pointLightShadow.shadowMapSize, pointLightShadow.shadowBias, pointLightShadow.shadowRadius, vPointShadowCoord[ i ], pointLightShadow.shadowCameraNear, pointLightShadow.shadowCameraFar ) : 1.0;
+          #endif
+          RE_Direct( directLight, geometry, material, reflectedLight );
+      }
+      #pragma unroll_loop_end
+  #endif
+  #if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
+      SpotLight spotLight;
+      vec4 spotColor;
+      vec3 spotLightCoord;
+      bool inSpotLightMap;
+      #if defined( USE_SHADOWMAP ) && NUM_SPOT_LIGHT_SHADOWS > 0
+      SpotLightShadow spotLightShadow;
+      #endif
+      #pragma unroll_loop_start
+      for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
+          spotLight = spotLights[ i ];
+          getSpotLightInfo( spotLight, geometry, directLight );
+          #if ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS )
+          #define SPOT_LIGHT_MAP_INDEX UNROLLED_LOOP_INDEX
+          #elif ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+          #define SPOT_LIGHT_MAP_INDEX NUM_SPOT_LIGHT_MAPS
+          #else
+          #define SPOT_LIGHT_MAP_INDEX ( UNROLLED_LOOP_INDEX - NUM_SPOT_LIGHT_SHADOWS + NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS )
+          #endif
+          #if ( SPOT_LIGHT_MAP_INDEX < NUM_SPOT_LIGHT_MAPS )
+              spotLightCoord = vSpotLightCoord[ i ].xyz / vSpotLightCoord[ i ].w;
+              inSpotLightMap = all( lessThan( abs( spotLightCoord * 2. - 1. ), vec3( 1.0 ) ) );
+              spotColor = texture2D( spotLightMap[ SPOT_LIGHT_MAP_INDEX ], spotLightCoord.xy );
+              directLight.color = inSpotLightMap ? directLight.color * spotColor.rgb : directLight.color;
+          #endif
+          #undef SPOT_LIGHT_MAP_INDEX
+          #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+          spotLightShadow = spotLightShadows[ i ];
+          directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;
+          #endif
+          RE_Direct( directLight, geometry, material, reflectedLight );
+      }
+      #pragma unroll_loop_end
+  #endif
+  #if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
+      DirectionalLight directionalLight;
+      #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+      DirectionalLightShadow directionalLightShadow;
+      #endif
+      #pragma unroll_loop_start
+      for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
+          directionalLight = directionalLights[ i ];
+          getDirectionalLightInfo( directionalLight, geometry, directLight );
+          #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
+          directionalLightShadow = directionalLightShadows[ i ];
+          directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
+          #endif
+          RE_Direct_ToonPhysical( directLight, geometry, material,metalnessFactor, reflectedLight );
+      }
+      #pragma unroll_loop_end
+  #endif
+  #if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )
+      RectAreaLight rectAreaLight;
+      #pragma unroll_loop_start
+      for ( int i = 0; i < NUM_RECT_AREA_LIGHTS; i ++ ) {
+          rectAreaLight = rectAreaLights[ i ];
+          RE_Direct_RectArea( rectAreaLight, geometry, material, reflectedLight );
+      }
+      #pragma unroll_loop_end
+  #endif
+  #if defined( RE_IndirectDiffuse )
+      vec3 iblIrradiance = vec3( 0.0 );
+      vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
+      irradiance += getLightProbeIrradiance( lightProbe, geometry.normal );
+      #if ( NUM_HEMI_LIGHTS > 0 )
+          #pragma unroll_loop_start
+          for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
+              irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometry.normal );
+          }
+          #pragma unroll_loop_end
+      #endif
+  #endif
+  #if defined( RE_IndirectSpecular )
+      vec3 radiance = vec3( 0.0 );
+      vec3 clearcoatRadiance = vec3( 0.0 );
+  #endif
+  `;
+
+  const SHADER_vert_simple = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  attribute vec3 color;
+  varying vec3 vColor;
+  varying vec4 viewerUV;
+  void main() {
+      vPosition = position;
+      vNormal = normalMatrix * normal;
+      vPositionW = vec3( modelMatrix*vec4( position, 1.0 ));
+      vNormalW = normalize( vec3( vec4( normal, 0.0 ) * modelMatrix ) );
+      vUv = uv;
+      vUv.y = 1.0 - vUv.y;
+      vColor=color;
+      #ifdef USE_INSTANCING
+        vPositionW = vec3(instanceMatrix * vec4(vPositionW,1.));
+      #endif
+      #ifdef USE_INSTANCING
+        vPosition = vec3(instanceMatrix * vec4(vPosition,1.));
+      #endif
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(vPosition, 1.0);
+      viewerUV = projectionMatrix*modelViewMatrix * vec4(vPosition, 1.0);
+      viewerUV = vec4((viewerUV.xyz / viewerUV.w).xy* 0.5 + 0.5,0.,1.);
+  }`;
+
+  const SHADER_vert_cloud = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  attribute vec3 color;
+  varying vec3 vColor;
+  varying vec4 viewerUV;
+  ${SHADER_random}
+  void main() {
+      vPosition = position;
+      vNormal = normalMatrix * normal;
+      vPositionW = vec3( modelMatrix*vec4( position, 1.0 ));
+      vNormalW = normalize( vec3( vec4( normal, 0.0 ) * modelMatrix ) );
+      vUv = uv;
+      vColor=color;
+      #ifdef USE_INSTANCING
+        vPositionW = vec3(instanceMatrix * vec4(vPositionW,1.));
+        vec3 instPosition = vec3(instanceMatrix * vec4(vec3(0.),1.));
+      #endif
+      #ifdef USE_INSTANCING
+        vPosition = vec3(instanceMatrix * vec4(vPosition,1.));
+      #endif
+      vec2 wh = vec2(2.,4.);
+      float rn = ceil(random(instPosition.xy)*wh.x*wh.y);
+      vec2 cell = vec2(1.,1.)/wh;vUv = uv/wh;
+      vUv+=vec2(cell.x*mod(rn,wh.x),cell.y*(ceil(rn/wh.x)-1.));
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(vPosition, 1.0);
+      viewerUV = projectionMatrix*modelViewMatrix * vec4(vPosition, 1.0);
+      viewerUV = vec4((viewerUV.xyz / viewerUV.w).xy* 0.5 + 0.5,0.,1.);
+  }`;
+
+  const SHADER_vert_star = `uniform float size;
+  uniform float scale;
+  uniform float time;
+  #include <common>
+  #include <color_pars_vertex>
+  #include <fog_pars_vertex>
+  #include <morphtarget_pars_vertex>
+  #include <logdepthbuf_pars_vertex>
+  #include <clipping_planes_pars_vertex>
+  varying vec3 vPositionW;
+  float random(float seed) {
+      return fract(sin(seed) * 43758.5453);
+  }
+  void main() {
+      #include <color_vertex>
+      #include <morphcolor_vertex>
+      #include <begin_vertex>
+      float moveLen = 500.;
+      vColor;
+      transformed+=vec3((random(vColor.r)-0.5)*2.,(random(vColor.g)-0.8)*2.,(random(vColor.b)-0.5)*2.)*sin(time*(0.1*random(vColor.b))+random(vColor.g))*moveLen;
+      vColor.a = smoothstep(0.,0.2,sin(time*(1.2*random(vColor.b)+0.4)+random(vColor.g))-0.8);
+      #include <morphtarget_vertex>
+      #include <project_vertex>
+      gl_PointSize = size;
+      #ifdef USE_SIZEATTENUATION
+          bool isPerspective = isPerspectiveMatrix( projectionMatrix );
+          if ( isPerspective ) gl_PointSize *= ( scale / - mvPosition.z );
+      #endif
+      #include <logdepthbuf_vertex>
+      #include <clipping_planes_vertex>
+      #include <worldpos_vertex>
+      vPositionW = vec3( modelMatrix*vec4( position, 1.0 ));
+      #include <fog_vertex>
+  }`;
+
+  const SHADER_frag_cloud = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  uniform sampler2D cloudTexture;
+  uniform vec3 color_1;
+  uniform float color_intensity_1;
+  uniform vec3 color_2;
+  uniform float color_intensity_2;
+  ${SHADER_random}
+  ${SHADER_ACES}
+  void main() {
+      vec4 col = texture(cloudTexture,vUv);
+      vec3 mask = col.rgb;
+      vec3 col_r = mix(color_1*color_intensity_1,color_2*color_intensity_2,vec3(pow(mask.r,0.6)));
+      col = vec4(col_r,col.a);
+      col.rgb = ACES_Inv(col.rgb);
+      gl_FragColor = vec4(col);
+  }`;
+
+  const SHADER_frag_BigCloud = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  uniform sampler2D cloudTexture;
+  uniform float time;
+  uniform vec3 color_1;
+  uniform float color_intensity_1;
+  uniform vec3 color_2;
+  uniform float color_intensity_2;
+  ${SHADER_random}
+  ${SHADER_ACES}
+  void main() {
+      vec4 col = texture(cloudTexture,vUv);
+      vec3 mask = col.rgb;
+      vec3 col_r = mix(color_1*color_intensity_1,color_2*color_intensity_2,vec3(pow(mask.r,0.4)));
+      col = vec4(col_r,col.a);
+      col.rgb = ACES_Inv(col.rgb);
+      gl_FragColor = vec4(col);
+  }`;
+
+  const SHADER_frag_BigCloudBG = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  uniform sampler2D cloudTexture;
+  uniform vec3 color;
+  uniform float intensity;
+  uniform float alpha;
+  ${SHADER_random}
+  ${SHADER_ACES}
+  void main() {
+      vec4 col = texture(cloudTexture,vUv);
+      col.a = col.r;
+      col = vec4(color*intensity,col.a*alpha);
+      gl_FragColor = vec4(col);
+  }`;
+
+  const SHADER_frag_hashFog = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  uniform float time;
+  uniform vec3 fogColor;
+  uniform float intensity;
+  uniform float alpha;
+  ${SHADER_noise3d}
+  void main() {
+          vec2 uv = vUv*vec2(0.0024,0.0016);
+          float f = 0.0;
+      f = clamp(noise3d(vPositionW*vec3(0.012,0.012,0.)+vec3(time*0.25))+0.2,0.,1.);
+      f+= clamp(noise3d(vPositionW*vec3(0.004,0.004,0.)-vec3(time*0.15))+0.1,0.,1.);
+      f=clamp(f,0.,1.);
+      f*=(1.-smoothstep(-5.,45.,vPositionW.y));
+      f*= (smoothstep(-200.,-35.,vPositionW.y));
+      f*=(smoothstep(0.,40.,vPositionW.x)+(1.-smoothstep(-40.,-0.,vPositionW.x)));
+      gl_FragColor = vec4(fogColor*intensity,f*alpha);
+  }`;
+
+  const SHADER_frag_polarLight = `varying vec3 vPosition;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+  varying vec3 vPositionW;
+  varying vec3 vNormalW;
+  uniform sampler2D lightTexture;
+  uniform float time;
+  uniform vec3 color;
+  uniform float intensity;
+  ${SHADER_random}
+  void main() {
+      float mask = 1.5*texture(lightTexture,vUv+vec2(time*0.015,0.)).r;
+      mask+=  texture(lightTexture,vUv*vec2(0.4,1.)+vec2(time*-0.0075,0.)).r;
+      vec4 col = vec4(color*intensity,mask);
+      float distanceToCamera = distance(cameraPosition.xyz,vPositionW);
+      col.a*=smoothstep(200.,1000.,distanceToCamera);
+      col.a*=smoothstep(0.0,0.5,vUv.y);
+      col.a*=smoothstep(0.0,0.1,vUv.x)*smoothstep(1.0,0.9,vUv.x);
+      gl_FragColor = vec4(col);
+  }`;
+
+  const SHADER_frag_star = `uniform vec3 diffuse;
+  uniform float opacity;
+  #include <common>
+  #include <color_pars_fragment>
+  #include <map_particle_pars_fragment>
+  #include <alphatest_pars_fragment>
+  #include <fog_pars_fragment>
+  #include <logdepthbuf_pars_fragment>
+  #include <clipping_planes_pars_fragment>
+  varying vec3 vPositionW;
+  float random(float seed) {
+      return fract(sin(seed) * 43758.5453);
+  }
+  void main() {
+      #include <clipping_planes_fragment>
+      vec3 outgoingLight = vec3( 0.0 );
+      vec4 diffuseColor = vec4( diffuse, opacity );
+      #include <logdepthbuf_fragment>
+      #if defined( USE_MAP ) || defined( USE_ALPHAMAP )
+          vec2 uv = ( uvTransform * vec3( gl_PointCoord.x, 1.0 - gl_PointCoord.y, 1 ) ).xy;
+      #endif
+      #ifdef USE_MAP
+          float rr = vColor.r+vColor.g+vColor.b;
+          float randomInt = float(int(random(rr) * 3.0));
+          diffuseColor.a *= texture2D( map, vec2(uv.x/3.+randomInt/3.,uv.y)).r;
+      #endif
+      #ifdef USE_ALPHAMAP
+          diffuseColor.a *= texture2D( alphaMap, uv ).g;
+      #endif
+      float distanceToCamera = distance(cameraPosition.xyz,vPositionW);
+      diffuseColor.a*=smoothstep(1500.,5000.,distanceToCamera);
+      #include <color_fragment>
+      #include <alphatest_fragment>
+      outgoingLight = diffuseColor.rgb;
+      #include <output_fragment>
+      #include <tonemapping_fragment>
+      #include <encodings_fragment>
+      #include <fog_fragment>
+      #include <premultiplied_alpha_fragment>
+  }`;
+
+  // 月亮（仅夜晚使用）
+  const SHADER_vert_moon = `varying vec2 vUv;
+  void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }`;
+  const SHADER_frag_moon = `varying vec2 vUv;
+  uniform vec3 moonColor;
+  uniform vec3 haloColor;
+  uniform float intensity;
+  uniform float haloIntensity;
+  ${SHADER_noise3d}
+  ${SHADER_ACES}
+  void main() {
+      vec2 p = vUv*2.-1.;
+      float r = length(p);
+      float win = 1.-smoothstep(0.78,0.99,r);
+      float disc = 1.-smoothstep(0.54,0.60,r);
+      float n1 = noise3d(vec3(p*2.6,1.7))*0.5+0.5;
+      float n2 = noise3d(vec3(p*6.0,5.3))*0.5+0.5;
+      float shade = mix(0.72,1.0,n1)*mix(0.9,1.0,n2);
+      float limb = mix(1.0,0.74,smoothstep(0.15,0.58,r));
+      vec3 moon = moonColor*intensity*shade*limb;
+      float d = max(r-0.58,0.);
+      float halo = (exp(-d*d*12.0)*0.46 + exp(-d*4.2)*0.16)*win;
+      vec3 col = mix(haloColor*haloIntensity, moon, disc);
+      col = ACES_Inv(clamp(col,vec3(0.),vec3(1.)));
+      float a = clamp(disc + halo,0.,1.);
+      gl_FragColor = vec4(col,a);
+  }`;
+
+  // ===================== 时间段机制 =====================
+  // 清晨 6:00~7:59 / 白天 8:00~15:59 / 黄昏 16:00~18:59 / 夜晚 19:00~次日 5:59
+  const TIME_PERIODS = [
+    { key: "dawn", label: "清晨", start: 6, end: 8 },
+    { key: "day", label: "白天", start: 8, end: 16 },
+    { key: "dusk", label: "黄昏", start: 16, end: 19 },
+    { key: "night", label: "夜晚", start: 19, end: 30 },
+  ];
+  function getTimePeriod(date) {
+    const h = (date || new Date()).getHours();
+    if (h >= 6 && h < 8) return "dawn";
+    if (h >= 8 && h < 16) return "day";
+    if (h >= 16 && h < 19) return "dusk";
+    return "night";
+  }
+
+  // 各时间段的场景参数
+  const PERIOD_PRESETS = {
+    day: {
+      exposure: 1,
+      dirLight: { color: "#ff6222", intensity: 35, position: [10000, 8646, 6000] },
+      ambient: { color: "#0f6eff", intensity: 6 },
+      fog: { color: "#0a52e2", near: 5000, far: 10000 },
+      background: { top: "#000317", mid: "#000d5b", bottom: "#0564ff", midStart: 0.2, midEnd: 0.6, glow: null },
+      cloud: { color1: "#00a2f0", intensity1: 1, color2: "#f0f0f5", intensity2: 1 },
+      bigCloud: { color1: "#1791fa", intensity1: 1, color2: "#ededed", intensity2: 1 },
+      bigCloudBG: { color: "#e6e6e6", intensity: 2, alpha: 0.4 },
+      hashFog: { color: "#ffffff", intensity: 3, alpha: 0.3 },
+      polarLight: { visible: true, color: "#ffffff", intensity: 1.8, side: "east" },
+      stars: { opacity: 1, size: 100 },
+      moon: { visible: false },
+      bloom: { luminanceThreshold: 2, intensity: 0.6 },
+      fresnel: { column: [0.3333, 0.902, 3.4118], road: [0, 0, 0], door: [0.99608, 0.40392, 0.22353] },
+    },
+    dawn: {
+      exposure: 0.6,
+      dirLight: { color: "#ffe2b8", intensity: 32, position: [-10000, 4500, -6000] },
+      ambient: { color: "#5f84e0", intensity: 9 },
+      fog: { color: "#f4d4b0", near: 4000, far: 9500 },
+      background: { top: "#34578a", mid: "#6a7c95", bottom: "#f1dfc5", midStart: 0.2, midEnd: 0.6,
+        glow: { color: "#8f8a94", u: 0.0, v: 0.28, rx: 0.9, ry: 0.6, power: 1, strength: 1.25 } },
+      cloud: { color1: "#8f9cc0", intensity1: 1, color2: "#cfc4b8", intensity2: 1 },
+      bigCloud: { color1: "#6d7c9a", intensity1: 1, color2: "#c9bfb4", intensity2: 1 },
+      bigCloudBG: { color: "#e0d2c0", intensity: 2, alpha: 0.3 },
+      hashFog: { color: "#f5dcb8", intensity: 2.2, alpha: 0.45 },
+      polarLight: { visible: true, color: "#ffd9a8", intensity: 1.5, side: "east" },
+      stars: { opacity: 0.35, size: 100 },
+      moon: { visible: false },
+      bloom: { luminanceThreshold: 2, intensity: 0.6 },
+      fresnel: { column: [0.3333, 0.902, 3.4118], road: [0, 0, 0], door: [0.3, 0.62, 1.8] },
+    },
+    dusk: {
+      exposure: 0.6,
+      dirLight: { color: "#ffa55c", intensity: 44, position: [-9500, 4100, -6000] },
+      ambient: { color: "#9a7a94", intensity: 8 },
+      fog: { color: "#ffd9ae", near: 2600, far: 9000 },
+      background: { top: "#6a4472", mid: "#a06a8e", bottom: "#fff0c4", midStart: 0.2, midEnd: 0.55,
+        glow: null,
+        glows: [
+          { color: "#fff6b4", u: 0.03, v: 0.06, rx: 0.45, ry: 0.40, power: 0.9, strength: 1.0 },
+          { color: "#ffb07a", u: 0.05, v: 0.28, rx: 0.95, ry: 0.80, power: 1.2, strength: 0.70 },
+          { color: "#4a2e4c", u: 0.97, v: 0.04, rx: 0.55, ry: 0.50, power: 1.1, strength: 0.78 },
+          { color: "#6a5d99", u: 0.75, v: 0.08, rx: 0.50, ry: 0.45, power: 1.3, strength: 0.35 },
+        ] },
+      cloud: { color1: "#6a3f73", intensity1: 1, color2: "#ffb46a", intensity2: 1 },
+      bigCloud: { color1: "#6a3f73", intensity1: 1, color2: "#ffc47e", intensity2: 1 },
+      bigCloudBG: { color: "#ff9f5a", intensity: 2.2, alpha: 0.42 },
+      hashFog: { color: "#ffe0b4", intensity: 3.8, alpha: 0.45 },
+      polarLight: { visible: true, color: "#ff9a55", intensity: 1.5, side: "west" },
+      stars: { opacity: 0.2, size: 100 },
+      moon: { visible: false },
+      bloom: { luminanceThreshold: 2.1, intensity: 0.45 },
+      fresnel: { column: [1.15, 0.55, 0.22], road: [0, 0, 0], door: [0.9, 0.5, 0.3] },
+    },
+    night: {
+      exposure: 0.6,
+      dirLight: { color: "#2068f0", intensity: 12, position: [-10000, 6000, -6000] },
+      ambient: { color: "#1c44c0", intensity: 9.5 },
+      fog: { color: "#3fa2f8", near: 4000, far: 10000 },
+      background: { top: "#171e5c", mid: "#1f3a8a", bottom: "#3a8ae8", midStart: 0.2, midEnd: 0.6, glow: null },
+      cloud: { color1: "#2a68d0", intensity1: 1, color2: "#6ad4ff", intensity2: 1 },
+      bigCloud: { color1: "#2a68d0", intensity1: 1, color2: "#6ad4ff", intensity2: 1 },
+      bigCloudBG: { color: "#3a94f0", intensity: 2, alpha: 0.45 },
+      hashFog: { color: "#4ab8ff", intensity: 3, alpha: 0.35 },
+      polarLight: { visible: false, color: "#ffffff", intensity: 1.8 },
+      stars: { opacity: 1, size: 160 },
+      moon: { visible: true, color: "#b8e2ff", intensity: 1.2, haloColor: "#3a7ad8", haloIntensity: 0.9 },
+      bloom: { luminanceThreshold: 2, intensity: 0.8 },
+      fresnel: { column: [0.3333, 0.902, 3.4118], road: [0, 0, 0], door: [0.85, 0.58, 0.28] },
+    },
+  };
+
+  let currentPeriod = "day";
+  // 调试：?period=dawn|day|dusk|night 可强制指定时间段（默认取设备本地时间）
+  const __urlParams = new URLSearchParams(window.location.search);
+  const __forcedPeriod = __urlParams.get("period");
+  currentPeriod = PERIOD_PRESETS[__forcedPeriod] ? __forcedPeriod : getTimePeriod();
+  // 运行时引用，供 applyPeriod 更新
+  const __live = {
+    ambient: null, fog: null, background: null, bloom: null,
+    stars: null, moon: null, polarLight: null, dirLight: null, door: null,
+  };
+
+  // 原始（不做 sRGB→Linear 转换）颜色，用于着色器里按显示色取值的 uniform
+  function rawColor(hex) {
+    const s = String(hex).replace("#", "");
+    const n = parseInt(s, 16);
+    return new Color().setRGB(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+  }
+  function setRaw(target, hex) {
+    const c = rawColor(hex);
+    target.setRGB(c.r, c.g, c.b);
+  }
+
+  function applyPreset(p) {
+    // 色调映射曝光：着色器里的 ACES_Inv/aces_fitted 假设曝光为 1（即 ACESFilmic 的 /0.6 预乘被抵消），
+    // 白天沿用原有曝光 1，其余时间段用 0.6 让背景/雾/云层颜色按「所见即所得」取值
+    if (__live.renderer && p.exposure !== undefined) __live.renderer.toneMappingExposure = p.exposure;
+    // 平行光
+    directionalLight.color.set(p.dirLight.color);
+    directionalLight.intensity = p.dirLight.intensity;
+    if (__live.dirLight) __live.dirLight.setDirection(p.dirLight.position);
+    // 环境光
+    if (__live.ambient) {
+      __live.ambient.color.set(p.ambient.color);
+      __live.ambient.intensity = p.ambient.intensity;
+    }
+    // 雾
+    if (__live.fog) {
+      const fc = rawColor(p.fog.color);
+      __live.fog.color.setRGB(fc.r, fc.g, fc.b);
+      __live.fog.near = p.fog.near;
+      __live.fog.far = p.fog.far;
+    }
+    // 背景
+    if (__live.background) __live.background.applyBackground(p.background);
+    // 云层
+    M_Cloud.uniforms.color_1.value.set(p.cloud.color1);
+    M_Cloud.uniforms.color_intensity_1.value = p.cloud.intensity1;
+    M_Cloud.uniforms.color_2.value.set(p.cloud.color2);
+    M_Cloud.uniforms.color_intensity_2.value = p.cloud.intensity2;
+    setRaw(M_BigCloud.uniforms.color_1.value, p.bigCloud.color1);
+    M_BigCloud.uniforms.color_intensity_1.value = p.bigCloud.intensity1;
+    setRaw(M_BigCloud.uniforms.color_2.value, p.bigCloud.color2);
+    M_BigCloud.uniforms.color_intensity_2.value = p.bigCloud.intensity2;
+    setRaw(M_BigCloudBG.uniforms.color.value, p.bigCloudBG.color);
+    M_BigCloudBG.uniforms.intensity.value = p.bigCloudBG.intensity;
+    M_BigCloudBG.uniforms.alpha.value = p.bigCloudBG.alpha;
+    // 地面雾
+    setRaw(M_HashFog.uniforms.fogColor.value, p.hashFog.color);
+    M_HashFog.uniforms.intensity.value = p.hashFog.intensity;
+    M_HashFog.uniforms.alpha.value = p.hashFog.alpha;
+    // 极光
+    setRaw(M_PolarLight.uniforms.color.value, p.polarLight.color);
+    M_PolarLight.uniforms.intensity.value = p.polarLight.intensity;
+    if (__live.polarLight) {
+      __live.polarLight.setVisible(p.polarLight.visible);
+      __live.polarLight.setSide(p.polarLight.side || "east");
+    }
+    // 星星
+    if (__live.stars) __live.stars.applyStars(p.stars);
+    // 月亮
+    if (__live.moon) __live.moon.applyMoon(p.moon);
+    // 泛光
+    if (__live.bloom) {
+      __live.bloom.luminanceThreshold = p.bloom.luminanceThreshold;
+      __live.bloom.intensity = p.bloom.intensity;
+    }
+    // 菲涅尔边缘光
+    fresnelUniforms.column.value.set(p.fresnel.column[0], p.fresnel.column[1], p.fresnel.column[2]);
+    fresnelUniforms.road.value.set(p.fresnel.road[0], p.fresnel.road[1], p.fresnel.road[2]);
+    fresnelUniforms.door.value.set(p.fresnel.door[0], p.fresnel.door[1], p.fresnel.door[2]);
+  }
+
+  function applyPeriod(key) {
+    const k = PERIOD_PRESETS[key] ? key : "day";
+    currentPeriod = k;
+    applyPreset(PERIOD_PRESETS[k]);
+    return k;
+  }
+
+  async function fetchJSON(path) {
+    const r = await fetch(ASSET_BASE + path);
+    return r.json();
+  }
+
+  class TaskManager {
+    constructor() {
+      this._taskCount = 0;
+      this._taskFinished = 0;
+      this._resolve = Promise.resolve();
+      this._progress = 0;
+    }
+    get progress() { return this._progress; }
+    task(handle, { name = "", weight = 1 } = {}) {
+      this._regist(weight);
+      return this._resolve
+        .then(() => typeof handle === "function" ? handle() : handle)
+        .then(() => this._finish(weight, name))
+        .catch(err => { this._finish(weight, name); console.error(err); });
+    }
+    reset() {
+      this._taskCount = 0;
+      this._taskFinished = 0;
+      this._progress = 0;
+    }
+    _finish(w, name) {
+      this._taskFinished += w;
+      this._progress = MathUtils.clamp01(Math.max(this._progress, this._taskFinished / this._taskCount));
+    }
+    _regist(w) {
+      this._taskCount = Math.max(1, this._taskCount + w);
+    }
+  }
+
+  class GameManager extends EventEmitter {
+    constructor() {
+      super();
+      this.taskManger = new TaskManager();
+      this.restartCount = 0;
+    }
+    reset() {
+      this.clear();
+      this.taskManger.reset();
+      this.taskManger = new TaskManager();
+    }
+    get progress() { return this.taskManger.progress; }
+    restart() {
+      // 合并版：进入后保持白屏，不进行任何操作（原逻辑：window.location.href = 'https://www.bilibili.com/video/BV1E8411v7xy'）
+      if (typeof window.__enterWhiteScreen === 'function') window.__enterWhiteScreen();
+    }
+    task(handle, props = {}) {
+      return this.taskManger.task(handle, props);
+    }
+  }
+  const gameManager = new GameManager();
+
+  class User { constructor() { this.resources = {}; } }
+
+  class StateHandler {
+    constructor() {
+      this.name = "";
+      this.active = false;
+    }
+  }
+  class StateMachine {
+    constructor(target) {
+      this.target = target;
+      this._state = "";
+      this._states = [];
+      this._handlers = {};
+      this._promise = Promise.resolve();
+    }
+    reset() { this._state = ""; this._states = []; this._handlers = {}; }
+    getState() { return this._state; }
+    setState(newState) {
+      if (this._state === newState) return false;
+      if (this._state) {
+        let handler = this._handlers[this._state];
+        if (handler === undefined || (handler.canTransfer && !handler.canTransfer(newState))) return false;
+      }
+      this._states.push(newState);
+      if (this._states.length === 1) this._transferState();
+      return true;
+    }
+    _transferState() {
+      const leaveState = async () => {
+        let handler = this._handlers[this._state];
+        if (handler) {
+          if (handler.onLeave) await this._promise.then(() => handler.onLeave());
+          handler.active = false;
+        }
+      };
+      const enterState = async () => {
+        if (!this._states.length) return;
+        const state = this._state = this._states.shift();
+        const handler = this._handlers[state];
+        if (handler) {
+          if (handler.onEnter) await this._promise.then(() => handler.onEnter());
+          handler.active = true;
+        }
+        if (this._states.length > 0) this._transferState();
+      };
+      this._promise
+        .then(leaveState)
+        .then(enterState)
+        .catch(console.error);
+    }
+    registState(Handler) {
+      const handler = new Handler();
+      const state = handler.name || handler.constructor.name;
+      if (this._handlers[state]) console.warn(`state: ${state} duplicate registered`);
+      handler.SM = this;
+      handler.target = this.target;
+      this._handlers[state] = handler;
+    }
+    updateState(dt) {
+      for (let k in this._handlers) {
+        const handler = this._handlers[k];
+        if (handler.active && handler.onUpdate) handler.onUpdate(dt);
+      }
+    }
+  }
+
+  const zLength = 206000;
+
+  const cameraCenter = new Vector3();
+  const __delta = new Vector3();
+  class ForwardCamera extends Component {
+    constructor() {
+      super();
+      this.speed = new Vector3(0, 0, -88);
+      this.shouldStop = false;
+      this._zOffset = 0;
+    }
+    onLoad(props) {
+      cameraCenter.set(0, 0, 0);
+      this.on("showDoor", this.stop, this);
+      this.on("openDoor", this.openDoor, this);
+    }
+    update(dt) {
+      if (!this.shouldStop) {
+        cameraCenter.add(__delta.copy(this.speed).multiplyScalar(dt));
+        this.viewer.camera.position.copy(cameraCenter);
+      }
+    }
+    stop(zOffset) {
+      this.shouldStop = true;
+      this._zOffset = zOffset;
+      const orgPos = this.viewer.camera.position.clone();
+      TWEEN.TweenManager.KillTweensOf(this.viewer.camera);
+      TWEEN.TweenManager.Tween(this.viewer.camera)
+        .to({ position: new Vector3(orgPos.x, orgPos.y, zOffset - 165) }, 5)
+        .easing(TWEEN.Easing.Cubic.Out)
+        .start();
+    }
+    openDoor() {
+      const orgPos = this.viewer.camera.position.clone();
+      TWEEN.TweenManager.KillTweensOf(this.viewer.camera);
+      TWEEN.TweenManager.Tween(this.viewer.camera)
+        .to({ position: new Vector3(orgPos.x, orgPos.y, this._zOffset - 400) }, 0.6)
+        .easing(TWEEN.Easing.Cubic.In)
+        .start();
+    }
+  }
+
+  class AmbientLightComponent extends Component {
+    constructor() { super(); }
+    create(props) {
+      const p = PERIOD_PRESETS[currentPeriod].ambient;
+      const l = new AmbientLight(new Color(p.color), p.intensity);
+      __live.ambient = l;
+      if (props) {
+        if (props.color !== undefined) l.color.copy(props.color);
+        if (props.intensity !== undefined) l.intensity = props.intensity;
+      }
+      return l;
+    }
+  }
+
+  const directionalLight = new DirectionalLight(0xff6222, 35);
+  class DirectionalLightComponent extends Component {
+    constructor() { super(); this._originalPos = new Vector3(); }
+    setDirection(pos) {
+      if (!pos) return;
+      this._originalPos.set(pos[0], pos[1], pos[2]);
+    }
+    onLoad(props) {
+      this._originalPos.set(10000, 0, 6000);
+      this._originalPos.y = Math.sqrt(
+        Math.pow(this._originalPos.x, 2) +
+        Math.pow(this._originalPos.z, 2)) / 1.35;
+      const p = new Object3D();
+      this.viewer.scene.add(p);
+      directionalLight.target = p;
+      directionalLight.castShadow = true;
+      directionalLight.shadow.mapSize.width = 512;
+      directionalLight.shadow.mapSize.height = 512;
+      directionalLight.shadow.camera.top = 400;
+      directionalLight.shadow.camera.bottom = -100;
+      directionalLight.shadow.camera.left = -100;
+      directionalLight.shadow.camera.right = 400;
+      directionalLight.shadow.camera.near = 1;
+      directionalLight.shadow.camera.far = 50000;
+      directionalLight.shadow.bias = -0.00005;
+      this.viewer.scene.add(directionalLight);
+      this.viewer.renderer.shadowMap.enabled = true;
+      __live.dirLight = this;
+      const pl = PERIOD_PRESETS[currentPeriod].dirLight;
+      directionalLight.color.set(pl.color);
+      directionalLight.intensity = pl.intensity;
+      this.setDirection(pl.position);
+    }
+    update(dt) {
+      directionalLight.position.copy(cameraCenter.clone().add(this._originalPos));
+      directionalLight.target.position.copy(cameraCenter);
+    }
+  }
+
+  const textureLoader = new TextureLoader();
+  const texture_Cloud = textureLoader.load(A("Genshin/Login/Textures/Tex_0062.png"));
+  const M_Cloud = new ShaderMaterial({
+    uniforms: {
+      cloudTexture: { value: texture_Cloud },
+      color_1: { value: new Color("#00a2f0") },
+      color_intensity_1: { value: 1 },
+      color_2: { value: new Color("#f0f0f5") },
+      color_intensity_2: { value: 1 },
+    },
+    fragmentShader: SHADER_frag_cloud,
+    vertexShader: SHADER_vert_cloud,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const textureLoader1 = new TextureLoader();
+  const texture_Cloud0 = textureLoader1.load(A("Genshin/Login/Textures/Tex_0063.png"));
+  const M_BigCloud = new ShaderMaterial({
+    uniforms: {
+      cloudTexture: { value: texture_Cloud0 },
+      color_1: { value: new Color().setRGB(23 / 255, 145 / 255, 250 / 255) },
+      color_intensity_1: { value: 1 },
+      color_2: { value: new Color().setRGB(0.93, 0.93, 0.93) },
+      color_intensity_2: { value: 1 },
+    },
+    fragmentShader: SHADER_frag_BigCloud,
+    vertexShader: SHADER_vert_simple,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const textureLoader2 = new TextureLoader();
+  const texture_Cloud1 = textureLoader2.load(A("Genshin/Login/Textures/Tex_0067b.png"));
+  const M_BigCloudBG = new ShaderMaterial({
+    uniforms: {
+      cloudTexture: { value: texture_Cloud1 },
+      color: { value: new Color().setRGB(0.9, 0.9, 0.9) },
+      intensity: { value: 2 },
+      alpha: { value: 0.4 },
+    },
+    fragmentShader: SHADER_frag_BigCloudBG,
+    vertexShader: SHADER_vert_simple,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const M_HashFog = new ShaderMaterial({
+    uniforms: {
+      time: { value: 123 },
+      fogColor: { value: new Color().setRGB(1, 1, 1) },
+      intensity: { value: 3 },
+      alpha: { value: 0.3 },
+    },
+    fragmentShader: SHADER_frag_hashFog,
+    vertexShader: SHADER_vert_simple,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const textureLoader0 = new TextureLoader();
+  const texture_Light = textureLoader0.load(A("Genshin/Login/Textures/Tex_0071.png"));
+  texture_Light.wrapS = RepeatWrapping;
+  texture_Light.wrapT = RepeatWrapping;
+  const M_PolarLight = new ShaderMaterial({
+    uniforms: {
+      lightTexture: { value: texture_Light },
+      time: { value: 123 },
+      color: { value: new Color().setRGB(1, 1, 1) },
+      intensity: { value: 1.8 },
+    },
+    fragmentShader: SHADER_frag_polarLight,
+    vertexShader: SHADER_vert_simple,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const M_Moon = new ShaderMaterial({
+    uniforms: {
+      moonColor: { value: new Color().setRGB(0.72, 0.886, 1.0) },
+      haloColor: { value: new Color().setRGB(0.227, 0.478, 0.847) },
+      intensity: { value: 1.25 },
+      haloIntensity: { value: 1.0 },
+    },
+    fragmentShader: SHADER_frag_moon,
+    vertexShader: SHADER_vert_moon,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  // 各材质菲涅尔边缘光颜色（可随时间段切换）
+  const fresnelUniforms = {
+    column: { value: new Vector3(0x11 / 255 * 5, 0x2e / 255 * 5, 0xae / 255 * 5) },
+    road: { value: new Vector3(0, 0, 0) },
+    door: { value: new Vector3(254 / 255, 103 / 255, 57 / 255) },
+  };
+
+  class ToonMaterials {
+    getToonMaterial_Column(originMaterial) {
+      originMaterial.metalness = 0.3;
+      originMaterial.onBeforeCompile = function (shader) {
+        shader.uniforms.fresnelCol = fresnelUniforms.column;
+        let fragment = shader.fragmentShader;
+        fragment = fragment.replace("#include <lights_physical_pars_fragment>", `
+        #include <lights_physical_pars_fragment>
+        uniform vec3 fresnelCol;
+        ${SHADER_RE_Direct_ToonPhysical}
+        `);
+        fragment = fragment.replace("#include <lights_fragment_begin>", `
+        ${SHADER_lights_fragment_beginToon}
+        `);
+        fragment = fragment.replace("#include <fog_fragment>", `
+        ${SHADER_ACES_fog_fragment}
+        `);
+        shader.fragmentShader = fragment;
+      };
+      return originMaterial;
+    }
+    getToonMaterial_Road(originMaterial, renderer) {
+      originMaterial.color.multiply(new Color("#fffcfe").add(new Color().setRGB(0.015, 0, 0)));
+      originMaterial.normalMap.minFilter = LinearMipmapLinearFilter;
+      originMaterial.normalMap.anisotropy = renderer.capabilities.getMaxAnisotropy() / 2;
+      originMaterial.roughnessMap.anisotropy = renderer.capabilities.getMaxAnisotropy() / 2;
+      originMaterial.map.anisotropy = renderer.capabilities.getMaxAnisotropy() / 2;
+      originMaterial.roughness = 5;
+      originMaterial.metalness = 0.;
+      originMaterial.onBeforeCompile = function (shader) {
+        shader.uniforms.fresnelCol = fresnelUniforms.road;
+        let fragment = shader.fragmentShader;
+        fragment = fragment.replace("#include <lights_physical_pars_fragment>", `
+        #include <lights_physical_pars_fragment>
+        uniform vec3 fresnelCol;
+        ${SHADER_RE_Direct_ToonPhysical_Road}
+        `);
+        fragment = fragment.replace("#include <lights_fragment_begin>", `
+        ${SHADER_lights_fragment_beginToon}
+        `);
+        shader.fragmentShader = fragment;
+      };
+      originMaterial.needsUpdate = true;
+      return originMaterial;
+    }
+    getToonMaterial_Door(originMaterial, renderer) {
+      originMaterial.metalness = 0.15;
+      originMaterial.color = new Color("#454545");
+      originMaterial.onBeforeCompile = function (shader) {
+        shader.uniforms.fresnelCol = fresnelUniforms.door;
+        let fragment = shader.fragmentShader;
+        fragment = fragment.replace("#include <lights_physical_pars_fragment>", `
+        #include <lights_physical_pars_fragment>
+        uniform vec3 fresnelCol;
+        ${SHADER_RE_Direct_ToonPhysical_Road}
+        `);
+        fragment = fragment.replace("#include <lights_fragment_begin>", `
+        ${SHADER_lights_fragment_beginToon}
+        `);
+        shader.fragmentShader = fragment;
+      };
+      originMaterial.needsUpdate = true;
+      return originMaterial;
+    }
+  }
+  const toonMaterials = new ToonMaterials();
+
+  class starParticle extends Plugin {
+    constructor() { super(); }
+    onLoad({ PolarLightTransforms }) {
+      this.LightTransforms = PolarLightTransforms;
+      const positions = [];
+      const colors = [];
+      const particleCount = 100;
+      for (let i = 0; i < particleCount; i++) {
+        const x = (Math.random() - 0.5) * 2500;
+        const y = (Math.random() - 0.5) * 2500;
+        const z = (Math.random() - 0.5) * 1000;
+        positions.push(x, y, z);
+        const r = Math.random() * 3 - 0.2;
+        const g = Math.random() * 3 + 0.5;
+        const b = Math.random() * 3 + 1;
+        const a = 1;
+        colors.push(r, g, b, a);
+      }
+      this.particlesGeometry = new BufferGeometry();
+      const tl = new TextureLoader();
+      const texture_star = tl.load(A("Genshin/Login/Textures/Tex_0075.png"));
+      const particlesMaterial = new PointsMaterial({
+        size: 100, transparent: true, vertexColors: true,
+        depthWrite: false, map: texture_star,
+      });
+      particlesMaterial.userData = { time: { value: 0 } };
+      particlesMaterial.onBeforeCompile = (shader, renderer) => {
+        shader.uniforms.time = particlesMaterial.userData.time;
+        shader.fragmentShader = SHADER_frag_star;
+        shader.vertexShader = SHADER_vert_star;
+      };
+      this.particlesMaterial = particlesMaterial;
+      this.particles = new Points(this.particlesGeometry, particlesMaterial);
+      this.particlesGeometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+      this.particlesGeometry.setAttribute('color', new Float32BufferAttribute(colors, 4));
+      this.particles.position.set(0, 0, -1000);
+      this.viewer.scene.add(this.particles);
+      __live.stars = this;
+      this.applyStars(PERIOD_PRESETS[currentPeriod].stars);
+    }
+    applyStars(cfg) {
+      if (!cfg) return;
+      this.particlesMaterial.opacity = cfg.opacity;
+      this.particlesMaterial.size = cfg.size;
+      this.particles.visible = cfg.opacity > 0.01;
+    }
+    update(dt) {
+      this.particles.position.set(cameraCenter.x, cameraCenter.y, cameraCenter.z - 200);
+      this.particlesMaterial.userData.time.value += dt;
+      const vpos = this.LightTransforms[this.LightTransforms.length - 1].position.clone();
+      vpos.add(new Vector3(-2400, -3000, 0));
+      if (!vpos.equals(this.particles.position)) {
+        this.particles.position.copy(vpos);
+      }
+    }
+  }
+
+  class PolarLight extends Component {
+    constructor() {
+      super();
+      this.PolarLightTransforms = [];
+    }
+    async onLoad() {
+      const MashList = PolarLightList_HARDCODED;
+      for (const i of MashList) {
+        const t = {
+          position: new Vector3(i.Location[0] * 0.1, i.Location[2] * 0.1, -i.Location[1] * 0.1),
+          rotation: new Quaternion().setFromEuler(new Euler(i.Rotation[0], -i.Rotation[1], i.Rotation[2])),
+          scale: new Vector3(0.1, 0.1, 0.1),
+        };
+        this.PolarLightTransforms.push(t);
+      }
+      const customSort = (a, b) => a.position.z - b.position.z;
+      this.PolarLightTransforms.sort(customSort);
+      const v = await this.viewer.load({ url: A("Genshin/Login/SM_Light.glb") });
+      v.traverse((mesh) => {
+        if (mesh instanceof Mesh) {
+          const instancedMesh = new InstancedMesh(mesh.geometry, M_PolarLight, this.PolarLightTransforms.length);
+          this.viewer.scene.add(instancedMesh);
+          this.lightInst = instancedMesh;
+          this.updateInstance();
+        }
+      });
+      this.viewer.scene.remove(v);
+      this.viewer.addPlugin(starParticle, { PolarLightTransforms: this.PolarLightTransforms });
+      __live.polarLight = this;
+      this.setVisible(PERIOD_PRESETS[currentPeriod].polarLight.visible);
+    }
+    setVisible(visible) {
+      this._visible = !!visible;
+      if (this.lightInst) this.lightInst.visible = this._visible;
+    }
+    // 极光帘幕所在方位：east=原位置（画面右侧），west=镜像到画面左侧（黄昏太阳西沉用）
+    setSide(side) {
+      const s = side === "west" ? -1 : 1;
+      if (this._side === s) return;
+      this._side = s;
+      if (this.lightInst) this.updateInstance();
+    }
+    update(dt) {
+      M_PolarLight.uniforms.time.value += dt;
+      if (this.lightInst) {
+        this.lightInst.visible = this._visible !== false;
+        if (this.PolarLightTransforms[this.PolarLightTransforms.length - 1].position.z > cameraCenter.z) {
+          const firstElement = this.PolarLightTransforms.pop();
+          firstElement.position.z -= zLength * 0.1;
+          this.PolarLightTransforms.unshift(firstElement);
+          this.updateInstance();
+        }
+      }
+    }
+    updateInstance() {
+      const s = this._side === -1 ? -1 : 1;
+      for (let i = 0; i < this.PolarLightTransforms.length; i++) {
+        const t = this.PolarLightTransforms[i];
+        const pos = t.position.clone();
+        pos.x *= s;
+        const rot = t.rotation.clone();
+        if (s === -1) rot.set(rot.x, -rot.y, -rot.z, rot.w); // 跨 YZ 平面镜像
+        const matrix = new Matrix4();
+        matrix.compose(pos, rot, t.scale);
+        this.lightInst.setMatrixAt(i, matrix);
+      }
+      this.lightInst.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  const PolarLightList_HARDCODED = [
+    { Object: "Plane", Location: [39188.92, 26406.37, 41612.57], Rotation: [1.57, -0.85, 0.00] },
+    { Object: "Plane", Location: [38546.52, 180333.61, 43235.39], Rotation: [1.57, -0.85, 0.00] },
+    { Object: "Plane", Location: [47130.91, 101574.17, 48893.04], Rotation: [1.57, -0.85, 0.00] },
+  ];
+
+  // 月亮：固定在相机左上方天空，跟随相机平移
+  class Moon extends Component {
+    constructor() {
+      super();
+      this.offset = new Vector3(-16192, 15756, -33008);
+      this.size = 9100;
+    }
+    onLoad() {
+      const geo = new PlaneGeometry(this.size, this.size);
+      this.mesh = new Mesh(geo, M_Moon);
+      this.mesh.position.copy(this.offset);
+      this.mesh.lookAt(0, 0, 0);
+      this.mesh.renderOrder = -20;
+      this.mesh.frustumCulled = false;
+      this.group = new Object3D();
+      this.group.add(this.mesh);
+      this.viewer.scene.add(this.group);
+      __live.moon = this;
+      this.applyMoon(PERIOD_PRESETS[currentPeriod].moon);
+    }
+    applyMoon(cfg) {
+      if (!cfg) return;
+      this.group.visible = !!cfg.visible;
+      if (cfg.color) setRaw(M_Moon.uniforms.moonColor.value, cfg.color);
+      if (cfg.intensity !== undefined) M_Moon.uniforms.intensity.value = cfg.intensity;
+      if (cfg.haloColor) setRaw(M_Moon.uniforms.haloColor.value, cfg.haloColor);
+      if (cfg.haloIntensity !== undefined) M_Moon.uniforms.haloIntensity.value = cfg.haloIntensity;
+    }
+    update(dt) {
+      this.group.position.copy(cameraCenter);
+    }
+  }
+
+  class Cloud extends Component {
+    constructor() {
+      super();
+      this.posList = [];
+    }
+    async onLoad(props) {
+      const MashList = await fetchCloudList();
+      const Plane = new PlaneGeometry(3000, 1500);
+      const instancedMesh = new InstancedMesh(Plane, M_Cloud, MashList.length);
+      for (let i = 0; i < MashList.length; i++) {
+        const position = new Vector3(MashList[i].Location[0], MashList[i].Location[2], -MashList[i].Location[1]).multiplyScalar(0.1);
+        this.posList.push(position);
+      }
+      const customSort = (a, b) => a.z - b.z;
+      this.posList.sort(customSort);
+      this.instanceMesh = instancedMesh;
+      this.updateInstance();
+      this.viewer.scene.add(instancedMesh);
+    }
+    update(dt) {
+      if (this.instanceMesh) {
+        if (this.posList[this.posList.length - 1].z > cameraCenter.z) {
+          const firstElement = this.posList.pop();
+          firstElement.z -= zLength * 0.1;
+          this.posList.unshift(firstElement);
+          this.updateInstance();
+        }
+      }
+    }
+    updateInstance() {
+      const quaternion = new Quaternion();
+      const scale = new Vector3(1, 1, 1);
+      for (let i = 0; i < this.posList.length; i++) {
+        const matrix = new Matrix4();
+        matrix.compose(this.posList[i], quaternion, scale);
+        this.instanceMesh.setMatrixAt(i, matrix);
+      }
+      this.instanceMesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  class HashFog extends Component {
+    constructor() {
+      super();
+      this.FogList = [];
+      this.number = 1;
+      this.interval = 80;
+    }
+    onLoad(props) {
+      const Plane = new PlaneGeometry(1000, 1000);
+      for (let i = 0; i < this.number; i++) {
+        const mesh = new Mesh(Plane, M_HashFog);
+        mesh.position.z = -i * this.interval;
+        this.viewer.scene.add(mesh);
+        this.FogList.push(mesh);
+      }
+    }
+    update(dt) {
+      for (let i = 0; i < this.FogList.length; i++) {
+        this.FogList[i].position.z = cameraCenter.z - i * 80 - 400;
+      }
+      M_HashFog.uniforms.time.value += dt;
+    }
+  }
+
+  const __matrix = new Matrix4();
+  const __position = new Vector3();
+  const __quaternion = new Quaternion();
+  const __scale = new Vector3();
+  const __euler = new Euler();
+
+  class Column extends Component {
+    constructor() {
+      super();
+      this.columeInstanceMap = new Map();
+    }
+    async onLoad() {
+      const MashList = await fetchColumnList();
+      const meshList = this.cloneList(MashList);
+      for (const i of meshList) {
+        if (!this.columeInstanceMap.has(i.Object)) {
+          this.columeInstanceMap.set(i.Object, { indexList: [], instance: [] });
+        }
+        this.columeInstanceMap.get(i.Object).indexList.push(i);
+      }
+      for (const i of this.columeInstanceMap.keys()) {
+        this.viewer.load({ url: A("Genshin/Login/" + i + ".glb") }).then((v) => {
+          const columeInstance = this.columeInstanceMap.get(i);
+          v.traverse((mesh) => {
+            if (mesh instanceof Mesh) {
+              const m = toonMaterials.getToonMaterial_Column(mesh.material);
+              const instancedMesh = new InstancedMesh(mesh.geometry, m, columeInstance.indexList.length);
+              instancedMesh.castShadow = true;
+              for (let j = 0; j < columeInstance.indexList.length; j++) {
+                const info = columeInstance.indexList[j];
+                __position.set(info.Location[0] * 0.1, info.Location[2] * 0.1, -info.Location[1] * 0.1);
+                __quaternion.setFromEuler(__euler.set(info.Rotation[0], info.Rotation[2], info.Rotation[1]));
+                __scale.set(info.Scale[0] * 0.1, info.Scale[2] * 0.1, info.Scale[1] * 0.1);
+                __matrix.compose(__position, __quaternion, __scale);
+                instancedMesh.setMatrixAt(j, __matrix);
+              }
+              this.viewer.scene.add(instancedMesh);
+              columeInstance.instance.push(instancedMesh);
+            }
+          });
+          this.viewer.scene.remove(v);
+        });
+      }
+    }
+    update(dt) {
+      for (const i of this.columeInstanceMap.values()) {
+        for (let j = 0; j < i.indexList.length; j++) {
+          if (-i.indexList[j].Location[1] * 0.1 > cameraCenter.z + 500) {
+            i.indexList[j].Location[1] += zLength;
+            __position.set(
+              i.indexList[j].Location[0] * 0.1, i.indexList[j].Location[2] * 0.1, -i.indexList[j].Location[1] * 0.1
+            );
+            __quaternion.setFromEuler(__euler.set(
+              i.indexList[j].Rotation[0], i.indexList[j].Rotation[2], i.indexList[j].Rotation[1]
+            ));
+            __scale.set(i.indexList[j].Scale[0] * 0.1, i.indexList[j].Scale[2] * 0.1, i.indexList[j].Scale[1] * 0.1);
+            __matrix.compose(__position, __quaternion, __scale);
+            for (const inst of i.instance) {
+              inst.setMatrixAt(j, __matrix);
+              inst.instanceMatrix.needsUpdate = true;
+            }
+          }
+        }
+      }
+    }
+    cloneList(List) {
+      const nL = [];
+      for (const i of List) {
+        nL.push({
+          Object: i.Object,
+          Location: i.Location.slice(),
+          Rotation: i.Rotation.slice(),
+          Scale: i.Scale.slice(),
+        });
+      }
+      return nL;
+    }
+  }
+
+  class BigCloud extends Component {
+    constructor() {
+      super();
+      this.originalPos = new Vector3();
+    }
+    async onLoad(props) {
+      const v = await this.viewer.load({ url: A("Genshin/Login/SM_BigCloud.glb") });
+      this.vCloud = v;
+      for (const i of v.children) {
+        i.position.multiplyScalar(0.1);
+        i.scale.multiplyScalar(0.1);
+      }
+      v.traverse((mesh) => {
+        if (mesh instanceof Mesh) {
+          mesh.renderOrder = -1;
+          if (mesh.name == "Plane011") {
+            mesh.material = M_BigCloud;
+          } else {
+            mesh.material = M_BigCloudBG;
+          }
+        }
+      });
+    }
+    update(dt) {
+      if (this.vCloud) {
+        this.vCloud.position.copy(cameraCenter);
+      }
+    }
+  }
+
+  class Road extends Component {
+    constructor() {
+      super();
+      this.zLength = 212.4027;
+      this.offset = new Vector3(0, 34, 200);
+      this.extendNum = 1;
+      this.RoadUnitLength = 0;
+      this.hasStartGame = false;
+      this.shouldStop = false;
+      this.doorHasCreate = false;
+      this.shouldOpenDoor = false;
+      this.originPosList = [];
+      this.mixerList = [];
+      this.hasLoadBackground = false;
+    }
+    onLoad() {
+      const v = this.viewer.user.resources.SM_Road;
+      this.viewer.scene.add(v);
+      v.traverse((mesh) => {
+        mesh.receiveShadow = true;
+        if (mesh instanceof Mesh) {
+          mesh.material = toonMaterials.getToonMaterial_Road(mesh.material, this.viewer.renderer);
+          mesh.receiveShadow = true;
+        }
+      });
+      for (const i of v.children) {
+        i.scale.multiplyScalar(0.1);
+        i.position.multiplyScalar(0.1);
+        i.position.sub(this.offset);
+      }
+      const n = v.children.length;
+      this.RoadUnitLength = n;
+      for (let i = 0; i < this.extendNum; i++) {
+        for (let j = 0; j < n; j++) {
+          const clone = this.cloneObject3D(v.children[j]);
+          clone.position.add(new Vector3(0, 0, -this.zLength * (1 + i)));
+          v.add(clone);
+        }
+      }
+      this.zLength *= 1 + this.extendNum;
+      this.obj = v;
+      for (let i = 0; i < this.obj.children.length; i++) {
+        this.originPosList.push(this.obj.children[i].position.clone());
+      }
+      this.on("start", this._startGame, this, true);
+    }
+    update(dt) {
+      if (this.obj && !this.shouldStop) {
+        for (let i = 0; i < this.obj.children.length; i++) {
+          if (this.obj.children[i].position.z > cameraCenter.z) {
+            if (i % this.RoadUnitLength === 0 && this.hasStartGame) {
+              this.shouldStop = true;
+              this._showDoor(this.obj.children[i].position.z);
+              gameManager.emit("showDoor", this.obj.children[i].position.z);
+            }
+            this.obj.children[i].position.sub(new Vector3(0, 0, this.zLength));
+            this.originPosList[i].sub(new Vector3(0, 0, this.zLength));
+            const originalPos = this.originPosList[i].clone();
+            this.obj.children[i].position.add(new Vector3(0, -70, 0));
+            TWEEN.TweenManager.KillTweensOf(this.obj.children[i]);
+            TWEEN.TweenManager.Tween(this.obj.children[i])
+              .to({ position: originalPos }, 2)
+              .easing(TWEEN.Easing.Back.Out)
+              .start();
+          }
+        }
+      }
+      for (const mix of this.mixerList) {
+        if (mix.time + dt > 1.4583333333333333) {
+          if (!this.doorHasCreate) {
+            gameManager.emit("doorCreate");
+          }
+          if (this.shouldOpenDoor && mix.time + dt * 1.6 < mix.timeScale * mix["_actions"][0]["_clip"].duration) {
+            mix.update(dt * 1.6);
+          }
+        } else {
+          mix.update(dt);
+        }
+      }
+    }
+    cloneObject3D(object) { return object.clone(); }
+    _startGame() { this.hasStartGame = true; }
+    async _showDoor(zOffset) {
+      const v = await this.viewer.load({ url: A("Genshin/Login/DOOR.glb") });
+      gameManager.emit("doorCreateBegin");
+      v.traverse((mesh) => {
+        if (mesh instanceof Mesh) {
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          mesh.material = toonMaterials.getToonMaterial_Door(mesh.material, this.viewer.renderer);
+        }
+      });
+      v.scale.set(0.1, 0.1, 0.04);
+      for (const clip of v.animations) {
+        const mixer = new AnimationMixer(v);
+        mixer.clipAction(clip).setLoop(LoopOnce, 1);
+        mixer.clipAction(clip).play();
+        this.mixerList.push(mixer);
+      }
+      this.offset.set(0, -this.offset.y, zOffset - this.extendNum * this.zLength - 14);
+      v.position.copy(this.offset);
+      this._doorObj = v;
+    }
+    async _creatBackground() {
+      if (!this.hasLoadBackground) {
+        const v = await this.viewer.load({ url: A("Genshin/Login/WHITE_PLANE.glb") });
+        v.scale.set(0.1, 0.1, 0.1);
+        v.traverse((mesh) => {
+          if (mesh instanceof Mesh) {
+            mesh.material.color = new Color("#ffffff").multiplyScalar(3);
+          }
+        });
+        v.position.copy(this.offset);
+        this.doorHasCreate = true;
+        this.hasLoadBackground = true;
+      }
+    }
+    openDoor() { this.shouldOpenDoor = true; this._creatBackground(); }
+  }
+
+  function inv_rrt_odt_fit(v) {
+    const a = -(Math.sqrt(10.) * Math.sqrt((-187248350. * Math.pow(v, 2)) + 232585567. * v + 241290.) + 21650. * v - 1230.);
+    const b = (98370. * v - 100000.);
+    return a / b;
+  }
+  function ACES_Inv(color) {
+    const ACES_INPUT_MAT = new Matrix3();
+    ACES_INPUT_MAT.set(
+      1.76474, -0.67577, -0.08896,
+      -0.14702, 1.16025, -0.01322,
+      -0.03633, -0.16243, 1.19877
+    );
+    const ACES_OUTPUT_MAT = new Matrix3();
+    ACES_OUTPUT_MAT.set(
+      0.64304, 0.31119, 0.04578,
+      0.05926, 0.93144, 0.00929,
+      0.00596, 0.06393, 0.93012
+    );
+    color = color.applyMatrix3(ACES_OUTPUT_MAT);
+    color.set(inv_rrt_odt_fit(color.x),
+              inv_rrt_odt_fit(color.y),
+              inv_rrt_odt_fit(color.z));
+    color = color.applyMatrix3(ACES_INPUT_MAT);
+    return color;
+  }
+  function Color_ACES_Inv(x) {
+    const p = new Vector3(x.r, x.g, x.b);
+    ACES_Inv(p);
+    x.r = p.x; x.g = p.y; x.b = p.z;
+    return x;
+  }
+  class gradientBackgroundPlugin extends Plugin {
+    onLoad() {
+      __live.background = this;
+      this.applyBackground(PERIOD_PRESETS[currentPeriod].background);
+    }
+    applyBackground(cfg) {
+      const width = 256;
+      const height = Math.max(512, window.innerHeight);
+      // 背景与雾都按「最终显示色」取值（着色器里再做 ACES_逆变换）
+      const colorT = rawColor(cfg.top);
+      const colorTB = rawColor(cfg.mid);
+      const colorB = rawColor(cfg.bottom);
+      const tb_l = cfg.midStart;
+      const b_l = cfg.midEnd;
+      const glow = cfg.glow;
+      const glowList = (cfg.glows && cfg.glows.length) ? cfg.glows : (glow ? [glow] : []);
+      const glowColors = glowList.map((g) => rawColor(g.color));
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const data = new Float32Array(width * height * 4);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const index = (y * width + x) * 4;
+          const l = 1 - y / (height - 1);
+          const t = 1 - this.smoothstep(0, tb_l, l);
+          const tb = this.smoothstep(0, tb_l, l) * (1 - this.smoothstep(tb_l, b_l, l));
+          const b = Math.pow(this.smoothstep(tb_l, b_l, l), 1);
+          let cr = t * colorT.r + tb * colorTB.r + b * colorB.r;
+          let cg = t * colorT.g + tb * colorTB.g + b * colorB.g;
+          let cb = t * colorT.b + tb * colorTB.b + b * colorB.b;
+          if (glowList.length) {
+            const u = x / (width - 1);
+            for (let gi = 0; gi < glowList.length; gi++) {
+              const gl = glowList[gi];
+              const gc = glowColors[gi];
+              const rx = gl.rx || gl.radius || 1;
+              const ry = gl.ry || gl.radius || 1;
+              const dx = (u - gl.u) * aspect / rx;
+              const dy = (l - gl.v) / ry;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              let f = Math.pow(Math.max(0, 1 - d), gl.power || 1) * (gl.strength || 1);
+              if (f > 1) f = 1;
+              if (f <= 0) continue;
+              cr += (gc.r - cr) * f;
+              cg += (gc.g - cg) * f;
+              cb += (gc.b - cb) * f;
+            }
+          }
+          const color = new Color().setRGB(
+            Math.min(Math.max(cr, 0), 1),
+            Math.min(Math.max(cg, 0), 1),
+            Math.min(Math.max(cb, 0), 1)
+          );
+          Color_ACES_Inv(color);
+          data[index] = color.r;
+          data[index + 1] = color.g;
+          data[index + 2] = color.b;
+          data[index + 3] = 1;
+        }
+      }
+      const dataTexture = new DataTexture(data, width, height, RGBAFormat, FloatType);
+      dataTexture.needsUpdate = true;
+      const old = this.viewer.scene.background;
+      this.viewer.scene.background = dataTexture;
+      if (old && old.dispose && old !== dataTexture) old.dispose();
+    }
+    smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min((x - edge0) / (edge1 - edge0), 1));
+      return t;
+    }
+  }
+
+  class CustomEffect extends Effect {
+    constructor() {
+      super("CustomEffect", `
+        ${SHADER_rgb_hsv}
+        ${SHADER_ACES}
+        uniform float intensity;
+        uniform float whiteAlpha;
+        void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+            vec3 linear = aces_fitted(inputColor.rgb);
+            vec3 hsv = rgb2hsv(linear);
+            hsv.z += intensity;
+            vec3 color = mix(hsv2rgb(hsv),vec3(1.),whiteAlpha);
+            color = clamp(color,vec3(0.),vec3(1.));
+            color = ACES_Inv(color);
+            outputColor.rgb = color;
+            outputColor.a = inputColor.a;
+        }
+      `);
+      this.uniforms.set("intensity", new Uniform(0.0));
+      this.uniforms.set("whiteAlpha", new Uniform(0.0));
+    }
+  }
+  class BloomTransitionEffectPlugin extends EffectPlugin {
+    initialize(props) {
+      this.effect = new CustomEffect();
+    }
+    playTransition() {
+      TWEEN.TweenManager.Timeline(this.effect.uniforms.get("intensity"))
+        .to({ value: 3 }, 0.84, { easing: TWEEN.Easing.Cubic.In })
+        .start();
+      TWEEN.TweenManager.Timeline(this.effect.uniforms.get("whiteAlpha"))
+        .delay(0.50)
+        .to({ value: 1 }, 0.2)
+        .start();
+    }
+    recoverTransition() {}
+  }
+
+  const onResizeOrigin = DeviceInput.prototype["_onResize"];
+  function resizeWindow() {
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    if (width > height) {
+      DeviceInput.prototype["_onResize"] = onResizeOrigin;
+    } else {
+      DeviceInput.prototype["_onResize"] = function () {
+        this.viewer.resize(height, width);
+        this.viewer.emit(DeviceInput.RESIZE, height, width);
+      };
+    }
+  }
+  resizeWindow();
+  window.addEventListener("resize", resizeWindow, false);
+
+  class Game {
+    constructor(canvas) {
+      this.viewer = new Viewer({
+        canvas,
+        camera: { fov: 45, near: 50, far: 100000, rotation: $r(5.5 * Math.PI / 180, 0, 0) },
+        user: new User(),
+        linear: false, toneMapping: NoToneMapping, outputEncoding: LinearEncoding
+      });
+      this.SM = new StateMachine(this);
+      this.SM.registState(StatePreload);
+      this.SM.registState(StateGame);
+      this.SM.setState("StatePreload");
+      this.SM.setState("StateGame");
+    }
+    destroy() {
+      this.SM.reset();
+      this.viewer.destroy();
+    }
+  }
+
+  class StatePreload extends StateHandler {
+    constructor() { super(); this.name = "StatePreload"; }
+    onEnter() {
+      const resources = this.target.viewer.user.resources;
+      return Promise.all([
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/DOOR.glb") }).then((v) => resources.DOOR = v), { name: "DOOR" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_BigCloud.glb") }).then((v) => resources.SM_BigCloud = v), { name: "SM_BigCloud" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Light.glb") }).then((v) => resources.SM_Light = v), { name: "SM_Light" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Qiao01.glb") }).then((v) => resources.SM_Qiao01 = v), { name: "SM_Qiao01" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Qiao02.glb") }).then((v) => resources.SM_Qiao02 = v), { name: "SM_Qiao02" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Qiao03.glb") }).then((v) => resources.SM_Qiao03 = v), { name: "SM_Qiao03" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Qiao04.glb") }).then((v) => resources.SM_Qiao04 = v), { name: "SM_Qiao04" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_Road.glb") }).then((v) => resources.SM_Road = v), { name: "SM_Road" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_ZhuZi01.glb") }).then((v) => resources.SM_ZhuZi01 = v), { name: "SM_ZhuZi01" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_ZhuZi02.glb") }).then((v) => resources.SM_ZhuZi02 = v), { name: "SM_ZhuZi02" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_ZhuZi03.glb") }).then((v) => resources.SM_ZhuZi03 = v), { name: "SM_ZhuZi03" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/SM_ZhuZi04.glb") }).then((v) => resources.SM_ZhuZi04 = v), { name: "SM_ZhuZi04" }),
+        gameManager.task(AssetManager.Load({ url: A("Genshin/Login/WHITE_PLANE.glb") }).then((v) => resources.WHITE_PLANE = v), { name: "WHITE_PLANE" }),
+      ]);
+    }
+  }
+
+  class StateGame extends StateHandler {
+    constructor() {
+      super();
+      this.name = "StateGame";
+    }
+    onEnter(...args) {
+      this._initScene();
+      this._initAudios();
+    }
+    _initScene() {
+      const viewer = this.target.viewer;
+      const preset = PERIOD_PRESETS[currentPeriod];
+      viewer.scene.fog = new Fog(rawColor(preset.fog.color), preset.fog.near, preset.fog.far);
+      __live.fog = viewer.scene.fog;
+      viewer.addNode(AmbientLightComponent);
+      viewer.addNode(DirectionalLightComponent);
+      viewer.addNode(PolarLight);
+      viewer.addNode(Cloud);
+      viewer.addNode(HashFog);
+      viewer.addNode(Column);
+      viewer.addNode(BigCloud);
+      viewer.addNode(Moon);
+      this._forwardCamera = viewer.addNode(ForwardCamera);
+      this._road = viewer.addNode(Road);
+      viewer.addPlugin(gradientBackgroundPlugin);
+      viewer.addPlugin(FXAAPlugin);
+      this._bloom = viewer.addPlugin(BloomPlugin, {
+        mipmapBlur: true,
+        luminanceThreshold: preset.bloom.luminanceThreshold,
+        intensity: preset.bloom.intensity,
+      });
+      __live.bloom = this._bloom;
+      __live.renderer = viewer.renderer;
+      this._BloomTransition = viewer.addPlugin(BloomTransitionEffectPlugin);
+      viewer.addPlugin(ToneMappingPlugin, { mode: ToneMappingMode.ACES_FILMIC });
+      applyPeriod(currentPeriod);
+      gameManager.on("start", this._startGame, this, true);
+    }
+    _initAudios() {
+      const viewer = this.target.viewer;
+      const audioEffect = viewer.addNode(AudioComponent);
+      gameManager.on("openDoor", () => {
+        setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3"), force: true }), 150);
+      });
+      gameManager.on("doorCreateBegin", () => {
+        setTimeout(() => audioEffect.play({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3"), force: true }), 150);
+      });
+    }
+    _startGame(e) {
+      this._road.emit("start");
+      gameManager.on("showDoor", (v) => {
+        this._forwardCamera.emit("showDoor", v);
+        gameManager.on("doorCreate", () => this.target.viewer.on(DeviceInput.POINTER_DOWN, this._jump, this, true), this, true);
+      }, this, true);
+    }
+    _jump() {
+      gameManager.emit("openDoor");
+      this._forwardCamera.emit("openDoor");
+      this._BloomTransition.playTransition();
+      TWEEN.TweenManager.Timeline(this)
+        .delay(0.1)
+        .call(() => { this._road.openDoor(); })
+        .delay(2)
+        .call(() => { gameManager.restart(); console.log("restart"); })
+        .start();
+    }
+  }
+
+  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorThrough].mp3") });
+  AssetManager.Load({ url: A("/Genshin/Genshin Impact [DoorComeout].mp3") });
+
+  function stripTS(text) {
+    const m = text.match(/=\s*(\[[\s\S]*\])\s*;?\s*$/);
+    if (!m) return null;
+    try {
+      return new Function("return " + m[1])();
+    } catch (e) {
+      console.warn("stripTS parse failed:", e);
+      return null;
+    }
+  }
+  async function fetchCloudList() {
+    try {
+      const r = await fetch('https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/src/core/datas/CloudList.ts');
+      const txt = await r.text();
+      const arr = stripTS(txt);
+      if (arr) return arr;
+    } catch (e) { console.warn('CloudList fetch failed, using empty list', e); }
+    return [];
+  }
+  async function fetchColumnList() {
+    try {
+      const r = await fetch('https://cdn.jsdelivr.net/gh/gamemcu/www-genshin@main/src/core/datas/ColumnList.ts');
+      const txt = await r.text();
+      const arr = stripTS(txt);
+      if (arr) return arr;
+    } catch (e) { console.warn('ColumnList fetch failed', e); }
+    return [];
+  }
+
+  const reactScheduler = new Scheduler();
+  let _schedTime = null;
+  function schedFrame() {
+    const now = performance.now();
+    if (_schedTime !== null) {
+      const dt = now - _schedTime;
+      reactScheduler.update(dt * 0.001);
+    }
+    _schedTime = now;
+    requestAnimationFrame(schedFrame);
+  }
+  schedFrame();
+  const _delayTarget = { uuid: "delay-target-1" };
+
+  let loading = true;
+  let progressVisible = true;
+  let progressValue = 0;
+  let progressScheduled = false;
+  const preloaderEl = document.getElementById('preloader');
+  const menuEl = document.getElementById('menu');
+  const doorCreateEl = document.getElementById('menu-doorCreate-content');
+  const btnStart = document.getElementById('btn-start');
+
+  function useSchedulerCB(cb) {
+    const target = { uuid: "ui-" + Math.random().toString(36).slice(2) };
+    reactScheduler.schedule(target, cb, 0, -1);
+  }
+
+  gameManager.on("preloaded", () => {
+    loading = false;
+    // 合并版：3D 加载完成后通知外层把场景淡入
+    if (typeof window.__onScenePreloaded === 'function') window.__onScenePreloaded();
+    preloaderEl.style.opacity = '0';
+    setTimeout(() => { preloaderEl.style.display = 'none'; }, 2000);
+    menuEl.style.display = 'block';
+    setTimeout(() => {
+      menuEl.style.opacity = '1';
+      loginShown = true;
+    }, 200);
+  });
+  gameManager.on("restart", () => {
+    loading = true;
+    preloaderEl.style.display = '';
+    preloaderEl.style.opacity = '1';
+    menuEl.style.display = 'none';
+    menuEl.style.opacity = '0';
+  });
+
+  let loginShown = false;
+  let doorCreated = false;
+  let openDoor = false;
+
+  gameManager.on("doorCreate", () => {
+    doorCreated = true;
+    doorCreateEl.style.display = '';
+    setTimeout(() => { doorCreateEl.style.opacity = '1'; }, 10);
+  });
+  gameManager.on("openDoor", () => {
+    openDoor = true;
+    doorCreateEl.style.opacity = '0';
+  });
+
+  useSchedulerCB((dt) => {
+    dt = MathUtils.clamp(dt, 0.005, 0.3);
+    let t = MathUtils.damp(progressValue, gameManager.progress, 170, dt);
+    if (t === 0) return;
+    if (t > 0.99) t = 1;
+    progressValue = t;
+    if (progressValue >= 1 && progressVisible) {
+      progressVisible = false;
+      setTimeout(() => gameManager.emit("preloaded"), 1500);
+    }
+  });
+
+  btnStart.addEventListener('click', () => {
+    if (!loginShown) return;
+    gameManager.emit("start");
+    loginShown = false;
+  });
+
+  const canvasEl = document.getElementById('webgl-canvas');
+
+  function showError(msg) {
+    const el = document.createElement('div');
+    el.className = 'error-banner';
+    el.textContent = String(msg);
+    document.body.appendChild(el);
+  }
+  window.addEventListener('error', (e) => {
+    console.error(e);
+    showError(e.message + '\n' + (e.error ? e.error.stack : ''));
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    console.error(e);
+    showError('Unhandled promise rejection:\n' + (e.reason && e.reason.stack ? e.reason.stack : String(e.reason)));
+  });
+
+let resolutionScale = 1;
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+      || (navigator.maxTouchPoints > 1 && matchMedia('(pointer: coarse)').matches);
+}
+function applyPixelRatioCap(viewer, maxPR) {
+  const renderer = viewer.renderer;
+  const origSetPixelRatio = renderer.setPixelRatio.bind(renderer);
+  renderer.setPixelRatio = function (value) {
+    origSetPixelRatio(Math.min(value, maxPR) * resolutionScale);
+  };
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  viewer.resize(document.documentElement.clientWidth,
+                document.documentElement.clientHeight);
+}
+try {
+  const game = new Game(canvasEl);
+  window.__game = game;
+  applyPixelRatioCap(game.viewer, isMobileDevice() ? 1 : 2);
+} catch (e) {
+    showError(e.stack || String(e));
+    throw e;
+  }
+
+  // 调试接口：切换时间段 / 应用自定义参数 / 冻结相机
+  window.__presets = PERIOD_PRESETS;
+  window.__setPeriod = (key) => applyPeriod(key);
+  window.__getPeriod = () => currentPeriod;
+  window.__applyPreset = (preset) => applyPreset(preset);
+  window.__debugFreeze = () => {
+    const sg = window.__game && window.__game.SM && window.__game.SM._handlers["StateGame"];
+    if (sg && sg._forwardCamera) sg._forwardCamera.shouldStop = true;
+  };
+  // 调试：把相机直接钉到指定 z（跳过入场动画），用于复现目标图构图
+  window.__debugSetCameraZ = (z) => {
+    const sg = window.__game && window.__game.SM && window.__game.SM._handlers["StateGame"];
+    if (sg && sg._forwardCamera) sg._forwardCamera.shouldStop = true;
+    const road = sg && sg._road;
+    if (road) road.shouldStop = true;
+    cameraCenter.z = z;
+    window.__game.viewer.camera.position.z = z;
+    return z;
+  };
+  window.__debugInfo = () => {
+    const sg = window.__game && window.__game.SM && window.__game.SM._handlers["StateGame"];
+    const road = sg && sg._road;
+    return {
+      camZ: window.__game.viewer.camera.position.z,
+      centerZ: cameraCenter.z,
+      hasDoor: !!(road && road._doorObj),
+      doorZ: road && road._doorObj ? road._doorObj.position.z : null,
+      doorVisible: road && road._doorObj ? road._doorObj.visible : null,
+      roadZLength: road ? road.zLength : null,
+      roadExtend: road ? road.extendNum : null,
+    };
+  };
+  window.__debugDoorVisible = (v) => {
+    const sg = window.__game && window.__game.SM && window.__game.SM._handlers["StateGame"];
+    const road = sg && sg._road;
+    if (road && road._doorObj) road._doorObj.visible = !!v;
+    return !!(road && road._doorObj);
+  };
+  // 每分钟检查一次本地时间，跨时间段时自动切换
+  setInterval(() => {
+    const now = getTimePeriod();
+    if (now !== currentPeriod && !PERIOD_PRESETS[__forcedPeriod]) applyPeriod(now);
+  }, 60000);
+</script>
+<script>
+(function(){
+  var sceneStarted=false;
+  // 开场动画（警示文本播放完、幕布淡出）结束后，开始执行 3D 场景的加载
+  function startSceneLoading(){
+    if(sceneStarted)return;
+    sceneStarted=true;
+    var src=document.getElementById('scene-module-src');
+    var script=document.createElement('script');
+    script.type='module';
+    script.textContent=src.textContent;
+    document.body.appendChild(script);
+  }
+  window.__onOpeningFinished=startSceneLoading;
+  // 3D 场景加载完成后，整个场景淡入
+  window.__onScenePreloaded=function(){
+    var scene=document.getElementById('scene-container');
+    if(scene)scene.style.opacity='1';
+  };
+  // 进入门之后：保持白屏，不进行任何操作
+  window.__enterWhiteScreen=function(){
+    var white=document.getElementById('white-screen');
+    if(!white)return;
+    white.style.pointerEvents='auto';
+    requestAnimationFrame(function(){white.style.opacity='1';});
+  };
 })();
 </script>
 </body>
