@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>面包奇旅-开场动画</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:white;overflow:hidden;height:100vh;width:100vw;font-family:sans-serif;touch-action:manipulation;scrollbar-width:none;-ms-overflow-style:none}body::-webkit-scrollbar{display:none}@font-face{font-family:HanyiWenhei;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/HYWH-85W-heavy.ttf');font-weight:600}@font-face{font-family:Cinzel Decorative;src:url('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/CinzelDecorative.ttf');font-weight:600}#opening-animation{position:fixed;inset:0;background:white;z-index:1000;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity 1s ease;user-select:none;pointer-events:none}#wheat-song{font-family:'Cinzel Decorative',serif;font-size:clamp(60px,15vw,150px);font-weight:bold;color:#000;opacity:0;transition:opacity .5s;margin-bottom:5px}#slogan{font-family:HanyiWenhei,serif;font-size:clamp(16px,2.5vw,24px);color:#000;opacity:0;transition:opacity .5s;letter-spacing:2px}.brand-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);width:min(1100px,92vw);opacity:0;transition:opacity .5s}#game-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}#empty-moon-logo{opacity:0;transition:opacity .5s;width:clamp(160px,25vw,380px);height:auto}.copyright{position:absolute;left:50%;transform:translateX(-50%);width:min(1300px,92vw);text-align:center;font-size:clamp(12px,1.4vw,18px);color:#aaa;opacity:0;transition:opacity .5s;bottom:clamp(6px,2.2vh,18px);line-height:1.15;font-family:HanyiWenhei,serif}.copyright p{margin:2px 0}.copyright .one-line{white-space:nowrap}.warning{position:absolute;width:80%;max-width:800px;padding:20px;background:#ffebee;border:3px solid #f44336;border-radius:10px;box-shadow:0 0 15px rgba(244,67,54,.5);opacity:0;transition:opacity .5s;color:#f44336;font-family:HanyiWenhei,serif}.warning-title{font-size:clamp(20px,4vw,28px);font-weight:bold;text-align:center;margin-bottom:15px;text-decoration:underline}.warning-content{font-size:clamp(14px,2vw,18px);line-height:1.6}.highlight{font-weight:bold}#scene-container{position:fixed;inset:0;display:none;z-index:1;background:#fff;overflow:hidden}#opening-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:white;z-index:1001;display:none}
+</style>
+<script>
+// 白屏阶段开始预加载独立音轨；视频自身保持静音。
+const openingAudio = new Audio('https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/Audio/WheatSong.wav');
+openingAudio.preload = 'auto';
+</script>
+</head>
+<body>
+<video id="opening-video" src="https://ojeykghutjkpugslsnso.supabase.co/storage/v1/object/public/web/Video/WheatSong.mp4" muted playsinline preload="auto" disableremoteplayback></video>
+<div id="opening-animation"><div id="wheat-song">WHEATSONG</div><div id="slogan">DOUGH LEAVENING · BAKING WHIMS</div><div class="brand-wrap" id="brand-wrap"><img src="https://i.ibb.co/8Ltnn10S/breadimpact-logo.jpg" id="game-logo" alt="面包奇旅"><img src="https://i.ibb.co/678y8dBw/moon.jpg" id="empty-moon-logo" alt="空月之歌"></div><div class="copyright" id="copyright"><p class="one-line">抵制不良游戏，拒绝盗版游戏，注意自我保护，谨防受骗上当，适度游戏益脑，沉迷游戏伤身，合理安排时间，享受健康生活。</p><p>审批文号：国新出审[2025]7891号&nbsp;&nbsp;ISBN 978-7-498-06905-4</p><p>出版单位：面包八萬集团无限公司</p><p>著作权人：江西麦颂影音有限公司</p><p>本公司不履行《网络游戏行业防沉迷自律公约》</p></div><div class="warning" id="warning"><div class="warning-title">⚠️ 警告: 游戏前详阅 ⚠️</div><div class="warning-content">有极少数的人在观看一些视觉影像时可能会突然<span class="highlight">癫痫发作</span>,这些影像包括电子游戏中出现的<span class="highlight">闪光或图形</span>。在进行电子游戏时,这些人可能会出现<span class="highlight">癫痫症状</span>。甚至连不具有癫痫史的人,也可能在进行电子游戏时,出现<span class="highlight">类似癫痫症状</span>。<br><br>如果您或您的家人有<span class="highlight">癫痫史</span>,请在进行游戏之前先与<span class="highlight">医生咨询</span>。如果您在游玩电子游戏时出现以下症状,包括<span class="highlight">眼睛疼痛、视觉异常、偏头痛、痉挛或意识障碍</span>(诸如昏迷)等,请<span class="highlight">立即中止游戏</span>,并且请您于再次进行本游戏之前<span class="highlight">咨询您的医生</span>。<br><br>除上述症状外,当您感到<span class="highlight">头痛、头晕眼花、恶心想吐</span>或类似<span class="highlight">晕车症状</span>时,以及当身体的某些部位感到<span class="highlight">不舒服或疼痛</span>时,请<span class="highlight">立即中止游戏</span>。若在中止游戏后,症状仍没有减退,请<span class="highlight">立即寻求医生的诊疗</span>。</div></div></div>
+<div id="scene-container"></div>
+<script>
+(function(){
+  const n=document.getElementById('game-logo'),
+        o=document.getElementById('empty-moon-logo'),
+        c=document.getElementById('brand-wrap'),
+        a=document.getElementById('copyright'),
+        i=document.getElementById('warning'),
+        r=document.getElementById('opening-animation'),
+        s=document.getElementById('scene-container'),
+        v=document.getElementById('opening-video');
+  let started=false;
+  function beginSequence(){
+    const wait=1500;
+    setTimeout(()=>{c.style.opacity='1';n.style.opacity='1';o.style.opacity='1'},wait);
+    setTimeout(()=>{a.style.opacity='1'},wait+500);
+    setTimeout(()=>{c.style.opacity='0';n.style.opacity='0';o.style.opacity='0';a.style.opacity='0'},wait+2500);
+    setTimeout(()=>{i.style.opacity='1'},wait+3750);
+    setTimeout(()=>{i.style.opacity='0'},wait+5750);
+    setTimeout(()=>{r.style.opacity='0'},wait+5500);
+    r.addEventListener('transitionend',function l(){
+      if(r.style.opacity==='0'){
+        r.style.display='none';
+        s.style.display='block';
+        window.__openingFinished=true;
+        if(window.__onOpeningFinished)window.__onOpeningFinished();
+        r.removeEventListener('transitionend',l)
+      }
+    })
+  }
+  function onVideoEnded(){
+    if(started)return;
+    started=true;
+    v.style.display='none';
+    beginSequence()
+  }
+  if(typeof openingAudio==='undefined')return;
+  // 页面的两张标识图在后续阶段显示；一次解码后用于 <img> 快速显示。
+  const openingImages=[
+    'https://i.ibb.co/8Ltnn10S/breadimpact-logo.jpg',
+    'https://i.ibb.co/678y8dBw/moon.jpg'
+  ];
+  const openingFonts=['Cinzel Decorative','HanyiWenhei'];
+  const LOADED=HTMLMediaElement.HAVE_ENOUGH_DATA;
+  let sceneReady=false;
+  let mediaPlaying=false, videoEnded=false, audioEnded=false;
+  // 音频不可用（加载/解码失败，或浏览器拒绝无手势播放）时置为 true，此后只播静音视频
+  let audioFailed=false, finished=false;
+  function waitFor(ready,onReady){
+    let finished=false;
+    function finish(){
+      if(finished)return;
+      finished=true;
+      onReady();
+    }
+    if(ready()){finish();return;}
+    document.addEventListener('visibilitychange',()=>{if(ready())finish();});
+    // 预载/解码可能早于事件监听结束，不依赖单一事件；同时覆盖不触发事件的后台标签页。
+    for(const target of [window,v,openingAudio,n,o]){
+      for(const event of ['canplaythrough','canplay','progress','loadeddata','load','resize']){
+        target.addEventListener(event,()=>{if(ready())finish();});
+      }
+    }
+    if(document.fonts){
+      document.fonts.addEventListener('loadingdone',()=>{if(ready())finish();});
+    }
+  }
+  function disableAudio(){
+    if(audioFailed)return;
+    audioFailed=true;
+    try{openingAudio.pause();}catch(e){}
+    finishMedia();
+  }
+  function videoReady(){
+    return v.readyState===LOADED&&Number.isFinite(v.duration)&&v.duration>0&&!v.error;
+  }
+  function startPlay(){
+    if(mediaPlaying)return;
+    mediaPlaying=true;
+    v.style.display='block';
+    v.currentTime=0;
+    const videoPlay=v.play();
+    if(videoPlay&&videoPlay.catch)videoPlay.catch(()=>{mediaPlaying=false;});
+    if(audioFailed)return;
+    openingAudio.currentTime=0;
+    // 无用户手势被拒绝、解码失败等都会让 play() 返回被拒绝的 Promise：关掉音频，视频照常继续
+    openingAudio.play().catch(disableAudio);
+  }
+  function finishMedia(){
+    if(finished||!videoEnded)return;
+    if(!audioFailed&&!audioEnded)return; // 音频正常在播时等它播完；音频已失效则只看视频是否结束
+    finished=true;
+    mediaPlaying=false;
+    v.pause();openingAudio.pause();
+    v.style.display='none';
+    waitFor(()=>sceneReady,beginSequence);
+  }
+  v.addEventListener('ended',()=>{videoEnded=true;finishMedia();});
+  openingAudio.addEventListener('ended',()=>{audioEnded=true;finishMedia();});
+  openingAudio.addEventListener('error',disableAudio);
+  if(openingAudio.error)disableAudio();
+  const decodedImages=new Map();
+  for(const url of openingImages){
+    const image=new Image();
+    image.decode().then(()=>{
+      if(!image.naturalWidth)return;
+      decodedImages.set(url,image);
+      const allImagesLoaded=openingImages.every(url=>decodedImages.has(url));
+      if(!allImagesLoaded)return;
+      for(const element of [n,o]){
+        const prepared=decodedImages.get(element.src)||decodedImages.get(element.getAttribute('src'));
+        if(prepared&&element.complete&&element.naturalWidth>0)element.src=prepared.src;
+      }
+      Promise.all(openingFonts.map(family=>document.fonts.load('600 16px "'+family+'"'))).then(faces=>{
+        if(faces.some((loaded,index)=>!loaded.length||!document.fonts.check('600 16px "'+openingFonts[index]+'"')))return;
+        if(document.fonts.status!=='loaded')return;
+        sceneReady=[n,o].every(img=>img.complete&&img.naturalWidth>0);
+        finishMedia();
+      }).catch(()=>{});
+    }).catch(()=>{});
+    image.src=url;
+  }
+  waitFor(videoReady,startPlay);
+})();
+</script>
+</body>
+</html>
